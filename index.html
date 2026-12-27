@@ -1,0 +1,875 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: file:///home/chronos/u-cd835374681042be1d53dfeb130d507101f88b42/MyFiles/Downloads/hvac-field-collector.html
+Subject: HVAC Field Unit Collector
+Date: Sun, 27 Dec 2026 21:49:27 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----"
+
+
+------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----
+Content-Type: text/html
+Content-ID: <frame-DCE4A10E7AD4DA79ABE9D67247B59F05@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///home/chronos/u-cd835374681042be1d53dfeb130d507101f88b42/MyFiles/Downloads/hvac-field-collector.html
+
+<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html; charset=3DUTF-8"><link rel=3D"stylesheet" type=3D"text/=
+css" href=3D"cid:css-0a669df3-b090-4997-99ee-6e7401d74561@mhtml.blink" />
+
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0, maximum-scale=3D1.0, user-scalable=3Dno">
+<meta name=3D"apple-mobile-web-app-capable" content=3D"yes">
+<meta name=3D"apple-mobile-web-app-status-bar-style" content=3D"black-trans=
+lucent">
+<meta name=3D"theme-color" content=3D"#0f172a">
+<title>HVAC Field Unit Collector</title>
+
+</head>
+<body>
+
+<div id=3D"previewBanner" class=3D"hidden">
+  <span>=E2=9A=A0=EF=B8=8F <strong>Preview Mode:</strong> Open this tool fr=
+om a web link (or download &amp; open in Chrome/Safari on a computer) so ph=
+otos save and exports work properly.</span>
+  <button id=3D"btnClosePreview">=C3=97</button>
+</div>
+
+<header class=3D"topbar">
+  <div class=3D"topbar-inner">
+    <div class=3D"brand-row">
+      <div class=3D"brand">
+        <div class=3D"brand-badge">=F0=9F=93=8B</div>
+        <div>
+          <h1>HVAC Field Collector</h1>
+          <small>Works offline =C2=B7 Saves on device</small>
+        </div>
+      </div>
+      <span class=3D"save-pill" id=3D"savePill">Saved</span>
+    </div>
+    <div class=3D"tabs">
+      <button class=3D"tab-btn active" id=3D"tabForm">=EF=BC=8B Add Unit</b=
+utton>
+      <button class=3D"tab-btn" id=3D"tabList">=F0=9F=93=A6 Saved &amp; Sen=
+d <span class=3D"tab-count" id=3D"tabCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class=3D"container">
+  <!-- Persistent Job / Customer Card -->
+  <section class=3D"card blue">
+    <div class=3D"card-head">
+      <span>=F0=9F=8F=A2 Job &amp; Customer</span>
+      <span id=3D"jobSummary" style=3D"text-transform:none;font-weight:700;=
+">0 units logged</span>
+    </div>
+    <div class=3D"card-body">
+      <div class=3D"fld">
+        <label>Customer / Business <span class=3D"req">*</span></label>
+        <div class=3D"row-inline">
+          <select class=3D"input" id=3D"selCustomer"><option value=3D"cust-=
+knapheide-1848">Knapheide =E2=80=94 1848 Westphalia</option><option value=
+=3D"cust-adm-quincy">ADM =E2=80=94 Quincy</option><option value=3D"cust-far=
+m-home">Farm &amp; Home Supply</option></select>
+          <button class=3D"btn soft sm" type=3D"button" id=3D"btnNewCustome=
+r">=EF=BC=8B New</button>
+        </div>
+      </div>
+      <div class=3D"grid-2 stack-sm">
+        <div class=3D"fld">
+          <label>Area / Roof Level <span class=3D"req">*</span></label>
+          <div class=3D"row-inline">
+            <select class=3D"input" id=3D"selArea"><option value=3D"area-01=
+">01 =C2=B7 Level 1 =E2=80=94 Lowest Roof</option><option value=3D"area-02"=
+>02 =C2=B7 Level 2 =E2=80=94 Lower-Mid Roof</option><option value=3D"area-0=
+3">03 =C2=B7 Level 3 =E2=80=94 Main Roof</option><option value=3D"area-04">=
+04 =C2=B7 Level 4 =E2=80=94 High Roof</option><option value=3D"area-05">05 =
+=C2=B7 Interior / Mechanical</option></select>
+            <button class=3D"btn soft sm" type=3D"button" id=3D"btnNewArea"=
+>=EF=BC=8B Area</button>
+          </div>
+        </div>
+        <div class=3D"fld">
+          <label>Tech Name (optional)</label>
+          <input class=3D"input" id=3D"inpTech" type=3D"text" placeholder=
+=3D"Your name">
+        </div>
+      </div>
+      <div id=3D"knapHint" class=3D"knap-note">
+        <strong>Knapheide Roof Levels:</strong>
+        <span style=3D"color:#16a34a;font-weight:800;">01 Lowest</span> (we=
+st end of south wing) =C2=B7
+        <span style=3D"color:#2563eb;font-weight:800;">02 Lower-Mid</span> =
+(south wing) =C2=B7
+        <span style=3D"color:#d97706;font-weight:800;">03 Main Roof</span> =
+(main plant) =C2=B7
+        <span style=3D"color:#dc2626;font-weight:800;">04 High Roof</span> =
+(raised center-east bay).
+        <em>East end of south wing is demolished.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D FORM VI=
+EW =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D -->
+  <div id=3D"viewForm" style=3D"display:flex;flex-direction:column;gap:12px=
+;">
+    <div id=3D"editBanner" class=3D"edit-banner hidden">
+      <span id=3D"editBannerText">Editing Unit</span>
+      <button class=3D"btn xs" type=3D"button" id=3D"btnCancelEdit">Cancel<=
+/button>
+    </div>
+
+    <!-- 1. Unit ID & Photos -->
+    <section class=3D"card">
+      <div class=3D"card-head"><span>1. Unit ID &amp; Photos</span><span st=
+yle=3D"font-weight:600;text-transform:none;">Snap photos first!</span></div=
+>
+      <div class=3D"card-body">
+        <div class=3D"grid-2 stack-sm">
+          <div class=3D"fld">
+            <label>System / Unit ID <span class=3D"req">*</span></label>
+            <input class=3D"input" id=3D"fTag" type=3D"text" placeholder=3D=
+"e.g., RTU-01 or AC-04-ODU" autocomplete=3D"off">
+          </div>
+          <div class=3D"fld">
+            <label>Equipment Type</label>
+            <select class=3D"input" id=3D"fType"><option value=3D"RTU">RTU =
+(Rooftop)</option><option value=3D"MS">Mini-Split / Split</option><option v=
+alue=3D"WIN">Window AC</option><option value=3D"PTAC">PTAC Unit</option><op=
+tion value=3D"AHU">AHU / Air Handler</option><option value=3D"MAU">MAU / Ma=
+ke-Up Air</option><option value=3D"WSHP">Water-Source Heat Pump</option><op=
+tion value=3D"COND">Condenser</option><option value=3D"UH">Unit Heater</opt=
+ion><option value=3D"TH">Tube Heater</option><option value=3D"EF">Exhaust F=
+an</option><option value=3D"BLR">Boiler</option><option value=3D"CHL">Chill=
+er</option><option value=3D"FTU">FTU / VAV Box</option><option value=3D"OTH=
+">Other</option></select>
+          </div>
+        </div>
+
+        <div class=3D"fld">
+          <label>Split System Component</label>
+          <select class=3D"input" id=3D"fComponent"><option value=3D"SINGLE=
+">Single / Packaged Unit</option><option value=3D"ODU">ODU (Outdoor Unit)</=
+option><option value=3D"IDU">IDU (Indoor Unit)</option><option value=3D"IDU=
+-1">IDU-1 (Indoor #1)</option><option value=3D"IDU-2">IDU-2 (Indoor #2)</op=
+tion><option value=3D"IDU-3">IDU-3 (Indoor #3)</option><option value=3D"IDU=
+-4">IDU-4 (Indoor #4)</option><option value=3D"OTHER">Other Component</opti=
+on></select>
+          <div class=3D"hint">For split systems, enter ODU and IDU as separ=
+ate units using the same ID (e.g., <strong>AC-04-ODU</strong> &amp; <strong=
+>AC-04-IDU</strong>).</div>
+        </div>
+
+        <div class=3D"fld">
+          <label>Where is it on the map? (Landmark)</label>
+          <input class=3D"input" id=3D"fLandmark" type=3D"text" placeholder=
+=3D"e.g., NW corner near hatch, 2nd brown unit from left">
+        </div>
+
+        <div class=3D"photo-grid">
+          <div class=3D"photo-box" id=3D"boxDataTag">
+          <div class=3D"photo-label"><span>Data Tag Photo</span></div>
+          <div class=3D"photo-drop" data-pick=3D"dataTag">
+            <span class=3D"ico">=F0=9F=93=B7</span>
+            <strong>Tap for Photo</strong>
+            <span>Close-up of nameplate</span>
+          </div>
+        </div>
+          <div class=3D"photo-box" id=3D"boxLocation">
+          <div class=3D"photo-label"><span>Location Photo</span></div>
+          <div class=3D"photo-drop" data-pick=3D"location">
+            <span class=3D"ico">=F0=9F=93=B7</span>
+            <strong>Tap for Photo</strong>
+            <span>Step back to show unit</span>
+          </div>
+        </div>
+        </div>
+
+        <div id=3D"extraPhotosWrap" class=3D"hidden" style=3D"display:flex;=
+flex-direction:column;gap:8px;">
+          <div style=3D"font-size:12px;font-weight:800;color:var(--muted);"=
+>EXTRA PHOTOS</div>
+          <div class=3D"extra-grid" id=3D"extraPhotosGrid"></div>
+        </div>
+        <button class=3D"btn sm" type=3D"button" id=3D"btnAddExtra">=EF=BC=
+=8B Add Extra Photo (wiring, belts, filters)</button>
+      </div>
+    </section>
+
+    <!-- 2. Make / Model / Serial -->
+    <section class=3D"card">
+      <div class=3D"card-head"><span>2. Nameplate Info</span><span style=3D=
+"font-weight:600;text-transform:none;">Blank =3D read from photo</span></di=
+v>
+      <div class=3D"card-body">
+        <div class=3D"fld">
+          <label>Make / Manufacturer</label>
+          <input class=3D"input" id=3D"fMake" type=3D"text" placeholder=3D"=
+e.g., Trane, Carrier, Aaon, York">
+        </div>
+        <div class=3D"grid-2 stack-sm">
+          <div class=3D"fld">
+            <label>Model #</label>
+            <input class=3D"input" id=3D"fModel" type=3D"text" placeholder=
+=3D"Model number" autocapitalize=3D"characters">
+          </div>
+          <div class=3D"fld">
+            <label>Serial #</label>
+            <input class=3D"input" id=3D"fSerial" type=3D"text" placeholder=
+=3D"Serial number" autocapitalize=3D"characters">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Specs & Controls -->
+    <section class=3D"card">
+      <div class=3D"card-head"><span>3. Unit Specs &amp; Controls</span></d=
+iv>
+      <div class=3D"card-body">
+        <div class=3D"fld">
+          <label>Voltage</label>
+          <input class=3D"input" id=3D"fVoltage" type=3D"text" placeholder=
+=3D"e.g., 460V / 3Ph">
+          <div class=3D"chips" id=3D"chipsVoltage"><button class=3D"chip" t=
+ype=3D"button" data-volt=3D"120V">120V</button><button class=3D"chip" type=
+=3D"button" data-volt=3D"208/230V 1Ph">208/230V 1Ph</button><button class=
+=3D"chip" type=3D"button" data-volt=3D"208/230V 3Ph">208/230V 3Ph</button><=
+button class=3D"chip" type=3D"button" data-volt=3D"460V 3Ph">460V 3Ph</butt=
+on><button class=3D"chip" type=3D"button" data-volt=3D"480V 3Ph">480V 3Ph</=
+button></div>
+        </div>
+
+        <div class=3D"fld">
+          <label>Control Type</label>
+          <div class=3D"pill-grid" id=3D"pillsControl"><button class=3D"pil=
+l-opt" type=3D"button" data-ctrl=3D"BAS">BAS</button><button class=3D"pill-=
+opt" type=3D"button" data-ctrl=3D"Thermostat">Thermostat</button><button cl=
+ass=3D"pill-opt" type=3D"button" data-ctrl=3D"BAS + Thermostat">BAS + Therm=
+ostat</button><button class=3D"pill-opt" type=3D"button" data-ctrl=3D"Stand=
+alone / Other">Standalone / Other</button></div>
+        </div>
+
+        <div class=3D"grid-2">
+          <div class=3D"fld">
+            <label>Refrigerant Type</label>
+            <input class=3D"input" id=3D"fRefrig" type=3D"text" list=3D"ref=
+rigList" placeholder=3D"e.g., R-410A">
+          </div>
+          <div class=3D"fld">
+            <label># of Circuits</label>
+            <input class=3D"input" id=3D"fCircuits" type=3D"number" inputmo=
+de=3D"numeric" min=3D"0" max=3D"20" placeholder=3D"e.g., 2">
+          </div>
+        </div>
+        <div class=3D"chips" id=3D"chipsRefrig"><button class=3D"chip" type=
+=3D"button" data-ref=3D"R-410A">R-410A</button><button class=3D"chip" type=
+=3D"button" data-ref=3D"R-22">R-22</button><button class=3D"chip" type=3D"b=
+utton" data-ref=3D"R-454B">R-454B</button><button class=3D"chip" type=3D"bu=
+tton" data-ref=3D"R-32">R-32</button><button class=3D"chip" type=3D"button"=
+ data-ref=3D"R-407C">R-407C</button><button class=3D"chip" type=3D"button" =
+data-ref=3D"R-134a">R-134a</button><button class=3D"chip" type=3D"button" d=
+ata-ref=3D"N/A">N/A</button></div>
+
+        <div id=3D"circuitWrap" class=3D"hidden"></div>
+
+        <div class=3D"fld">
+          <label>
+            <span>Total Refrigerant Charge</span>
+            <span id=3D"totalBadge"></span>
+          </label>
+          <input class=3D"input" id=3D"fTotalCharge" type=3D"text" placehol=
+der=3D"Auto-sums circuits (or type total)">
+        </div>
+
+        <div class=3D"fld">
+          <label>Filter Size(s) &amp; Qty</label>
+          <input class=3D"input" id=3D"fFilters" type=3D"text" placeholder=
+=3D"e.g., (4) 20=C3=9725=C3=972 MERV 8">
+        </div>
+
+        <div class=3D"fld">
+          <label>
+            <span>Belt Size(s) &amp; Qty</span>
+            <button class=3D"btn xs" type=3D"button" id=3D"btnDirectDrive">=
+Direct Drive / None</button>
+          </label>
+          <input class=3D"input" id=3D"fBelts" type=3D"text" placeholder=3D=
+"e.g., (1) A48 or Direct Drive">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Location & Access -->
+    <section class=3D"card amber">
+      <div class=3D"card-head"><span>4. Location &amp; Access Required</spa=
+n></div>
+      <div class=3D"card-body">
+        <div class=3D"fld">
+          <label>Location of Unit</label>
+          <div class=3D"pill-grid cols-3" id=3D"pillsLocation"><button clas=
+s=3D"pill-opt" type=3D"button" data-loc=3D"On Ground">On Ground</button><bu=
+tton class=3D"pill-opt active" type=3D"button" data-loc=3D"On Roof">On Roof=
+</button><button class=3D"pill-opt" type=3D"button" data-loc=3D"On Wall">On=
+ Wall</button><button class=3D"pill-opt" type=3D"button" data-loc=3D"Hangin=
+g Unit">Hanging Unit</button><button class=3D"pill-opt" type=3D"button" dat=
+a-loc=3D"In Maintenance Closet">In Maintenance Closet</button><button class=
+=3D"pill-opt" type=3D"button" data-loc=3D"In Basement">In Basement</button>=
+</div>
+        </div>
+        <div class=3D"fld">
+          <label>Access Required</label>
+          <div class=3D"pill-grid" id=3D"pillsAccess"><button class=3D"pill=
+-opt amber" type=3D"button" data-acc=3D"Walk Up To">Walk Up To</button><but=
+ton class=3D"pill-opt amber" type=3D"button" data-acc=3D"Stationary Ladder"=
+>Stationary Ladder</button><button class=3D"pill-opt amber" type=3D"button"=
+ data-acc=3D"Extension Ladder">Extension Ladder</button><button class=3D"pi=
+ll-opt amber" type=3D"button" data-acc=3D"Step Ladder">Step Ladder</button>=
+</div>
+        </div>
+        <div class=3D"fld hidden" id=3D"ladderWrap">
+          <label>Step Ladder Height Required <span class=3D"req">*</span></=
+label>
+          <div class=3D"chips" id=3D"chipsLadder"><button class=3D"chip" ty=
+pe=3D"button" data-lad=3D"4 ft">4 ft</button><button class=3D"chip" type=3D=
+"button" data-lad=3D"6 ft">6 ft</button><button class=3D"chip" type=3D"butt=
+on" data-lad=3D"8 ft">8 ft</button><button class=3D"chip" type=3D"button" d=
+ata-lad=3D"10 ft">10 ft</button><button class=3D"chip" type=3D"button" data=
+-lad=3D"12 ft">12 ft</button><button class=3D"chip" type=3D"button" data-la=
+d=3D"14 ft">14 ft</button><button class=3D"chip" type=3D"button" data-lad=
+=3D"16 ft">16 ft</button></div>
+          <input class=3D"input" id=3D"fLadderHeight" type=3D"text" placeho=
+lder=3D"Or type custom height (e.g., 10 ft)" style=3D"margin-top:4px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Notes -->
+    <section class=3D"card">
+      <div class=3D"card-head"><span>5. Notes (Optional)</span></div>
+      <div class=3D"card-body">
+        <div class=3D"fld">
+          <textarea class=3D"input" id=3D"fNotes" placeholder=3D"What room/=
+area it serves, disconnect/breaker panel, safety notes, quirks..."></textar=
+ea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Save Buttons -->
+    <div class=3D"save-stack">
+      <button class=3D"btn success full" type=3D"button" id=3D"btnSaveNext"=
+ style=3D"min-height:52px;font-size:16px;">=E2=9C=85 Save Unit &amp; Next</=
+button>
+      <div class=3D"grid-2 stack-sm">
+        <button class=3D"btn soft full" type=3D"button" id=3D"btnSaveCopy">=
+=E2=A7=89 Save &amp; Copy Specs</button>
+        <button class=3D"btn soft full" type=3D"button" id=3D"btnSavePair">=
+=F0=9F=94=97 Save &amp; Add Paired IDU/ODU</button>
+      </div>
+      <button class=3D"btn full" type=3D"button" id=3D"btnResetForm" style=
+=3D"color:var(--subtle);">Clear Form</button>
+    </div>
+  </div>
+
+  <!-- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D SAVED L=
+IST & EXPORT VIEW =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D -->
+  <div id=3D"viewList" class=3D"hidden" style=3D"display:flex;flex-directio=
+n:column;gap:12px;">
+    <section class=3D"export-box" id=3D"exportBox">
+      <h3 id=3D"exportTitle">Send: Knapheide =E2=80=94 1848 Westphalia</h3>
+      <p>Exports <strong>all saved units and photos</strong> for the select=
+ed customer into one file that drops straight into the Unit Map Editor (or =
+upload directly to Gemini).</p>
+      <div class=3D"export-stats" id=3D"exportStats">0 units =C2=B7 0 photo=
+s =C2=B7 ~0.0 MB package</div>
+      <div class=3D"save-stack" style=3D"margin-top:4px;">
+        <button class=3D"btn primary full" type=3D"button" id=3D"btnSharePk=
+g" style=3D"min-height:48px;background:#3b82f6;border-color:#60a5fa;">=F0=
+=9F=93=A4 Share / Send Package to Office</button>
+        <div class=3D"grid-2">
+          <button class=3D"btn sm full" type=3D"button" id=3D"btnDownloadJs=
+on">=F0=9F=92=BE Save .JSON File</button>
+          <button class=3D"btn sm full" type=3D"button" id=3D"btnDownloadCs=
+v">=F0=9F=93=8A Save .CSV (Excel)</button>
+        </div>
+      </div>
+    </section>
+
+    <div id=3D"savedListWrap" style=3D"display:flex;flex-direction:column;g=
+ap:8px;">
+        <div class=3D"card" style=3D"padding:28px;text-align:center;color:v=
+ar(--subtle);">
+          <div style=3D"font-size:32px;margin-bottom:6px;">=F0=9F=93=8B</di=
+v>
+          <strong>No units saved for Knapheide =E2=80=94 1848 Westphalia ye=
+t.</strong><br>
+          Tap <strong>=EF=BC=8B Add Unit</strong> above to start collecting=
+.
+        </div>
+      </div>
+
+    <div style=3D"text-align:center;margin-top:8px;">
+      <button class=3D"btn xs danger" type=3D"button" id=3D"btnClearCustUni=
+ts">Clear All Units for This Customer</button>
+    </div>
+  </div>
+</main>
+
+<!-- New Customer Modal -->
+<div class=3D"modal-bg" id=3D"modalCustomer">
+  <div class=3D"modal">
+    <div class=3D"modal-head">
+      <h3>Add New Customer / Site</h3>
+      <button class=3D"btn xs">=C3=97</button>
+    </div>
+    <div class=3D"modal-body">
+      <div class=3D"fld">
+        <label>Customer &amp; Site Name <span class=3D"req">*</span></label=
+>
+        <input class=3D"input" id=3D"mcName" type=3D"text" placeholder=3D"e=
+.g., Blessing Hospital =E2=80=94 East Wing">
+      </div>
+      <div class=3D"fld">
+        <label>Address (optional)</label>
+        <input class=3D"input" id=3D"mcAddr" type=3D"text" placeholder=3D"S=
+treet, City">
+      </div>
+      <div class=3D"fld">
+        <label>Starting Areas / Roof Levels (one per line)</label>
+        <textarea class=3D"input" id=3D"mcAreas" placeholder=3D"Main Roof
+South Wing
+Interior / Mechanical"></textarea>
+        <div class=3D"hint">Leave blank to start with "Main Roof" and "Inte=
+rior / Other".</div>
+      </div>
+    </div>
+    <div class=3D"modal-foot">
+      <button class=3D"btn sm">Cancel</button>
+      <button class=3D"btn sm primary" id=3D"btnSaveCustomer">Add Customer<=
+/button>
+    </div>
+  </div>
+</div>
+
+<!-- New Area Modal -->
+<div class=3D"modal-bg" id=3D"modalArea">
+  <div class=3D"modal">
+    <div class=3D"modal-head">
+      <h3>Add Area / Roof Level</h3>
+      <button class=3D"btn xs">=C3=97</button>
+    </div>
+    <div class=3D"modal-body">
+      <div class=3D"fld">
+        <label>Area / Level Name <span class=3D"req">*</span></label>
+        <input class=3D"input" id=3D"maName" type=3D"text" placeholder=3D"e=
+.g., Interior / Office">
+      </div>
+      <div class=3D"fld">
+        <label>Subtitle / Note (optional)</label>
+        <input class=3D"input" id=3D"maZone" type=3D"text" placeholder=3D"e=
+.g., 1st Floor Mechanical">
+      </div>
+    </div>
+    <div class=3D"modal-foot">
+      <button class=3D"btn sm">Cancel</button>
+      <button class=3D"btn sm primary" id=3D"btnSaveArea">Add Area</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class=3D"lightbox" id=3D"lightbox">
+  <img id=3D"lbImg" alt=3D"Photo preview">
+  <div class=3D"lightbox-cap" id=3D"lbCap"></div>
+  <button class=3D"btn sm" style=3D"margin-top:12px;">Close</button>
+</div>
+
+<div id=3D"toast"></div>
+
+<!-- Hidden File Inputs -->
+<input type=3D"file" id=3D"fileSlot" accept=3D"image/*" class=3D"hidden">
+<input type=3D"file" id=3D"fileExtra" accept=3D"image/*" multiple=3D"" clas=
+s=3D"hidden">
+<datalist id=3D"refrigList">
+  <option value=3D"R-410A"></option><option value=3D"R-22"></option><option=
+ value=3D"R-454B"></option>
+  <option value=3D"R-32"></option><option value=3D"R-407C"></option><option=
+ value=3D"R-134a"></option>
+  <option value=3D"R-404A"></option><option value=3D"R-448A"></option><opti=
+on value=3D"N/A"></option>
+</datalist>
+
+
+
+
+</body></html>
+------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-0a669df3-b090-4997-99ee-6e7401d74561@mhtml.blink
+
+@charset "utf-8";
+
+:root { --bg: #eef2f6; --card: #ffffff; --card-2: #f8fafc; --border: #cbd5e=
+1; --border-light: #e2e8f0; --text: #0f172a; --muted: #475569; --subtle: #6=
+4748b; --header: #0f172a; --primary: #2563eb; --primary-hover: #1d4ed8; --p=
+rimary-soft: #eff6ff; --primary-border: #93c5fd; --success: #16a34a; --succ=
+ess-soft: #f0fdf4; --amber: #b45309; --amber-soft: #fffbeb; --amber-border:=
+ #fcd34d; --danger: #dc2626; --danger-soft: #fef2f2; --radius: 12px; --shad=
+ow: 0 2px 10px rgba(15, 23, 42, 0.06); }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0px; padding: 0px; background: var(--bg); color: var(-=
+-text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,=
+ Inter, Arial, sans-serif; font-size: 15px; line-height: 1.4; }
+
+button, input, select, textarea { font-family: inherit; font-size: 16px; co=
+lor: inherit; }
+
+button { cursor: pointer; }
+
+.hidden { display: none !important; }
+
+#previewBanner { background: rgb(254, 243, 199); color: rgb(120, 53, 15); b=
+order-bottom: 2px solid rgb(245, 158, 11); padding: 10px 14px; font-size: 1=
+3px; display: flex; align-items: flex-start; gap: 10px; }
+
+#previewBanner button { background: none; border-width: medium; border-styl=
+e: none; border-color: currentcolor; border-image: none; font-size: 18px; f=
+ont-weight: 700; color: rgb(146, 64, 14); padding: 0px 4px; margin-left: au=
+to; }
+
+.topbar { position: sticky; top: 0px; z-index: 50; background: var(--header=
+); color: rgb(255, 255, 255); padding: 10px 14px; box-shadow: rgba(0, 0, 0,=
+ 0.2) 0px 2px 12px; }
+
+.topbar-inner { max-width: 720px; margin: 0px auto; display: flex; flex-dir=
+ection: column; gap: 10px; }
+
+.brand-row { display: flex; align-items: center; justify-content: space-bet=
+ween; gap: 8px; }
+
+.brand { display: flex; align-items: center; gap: 9px; }
+
+.brand-badge { width: 32px; height: 32px; border-radius: 8px; background: l=
+inear-gradient(135deg, rgb(37, 99, 235), rgb(14, 165, 233)); display: flex;=
+ align-items: center; justify-content: center; font-weight: 900; font-size:=
+ 16px; }
+
+.brand h1 { margin: 0px; font-size: 16px; font-weight: 800; line-height: 1.=
+15; }
+
+.brand small { display: block; font-size: 11.5px; color: rgb(148, 163, 184)=
+; font-weight: 500; }
+
+.save-pill { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-=
+radius: 99px; background: rgba(34, 197, 94, 0.16); color: rgb(134, 239, 172=
+); display: inline-flex; align-items: center; gap: 5px; }
+
+.save-pill::before { content: ""; width: 7px; height: 7px; border-radius: 5=
+0%; background: rgb(34, 197, 94); }
+
+.save-pill.saving { background: rgba(245, 158, 11, 0.2); color: rgb(253, 23=
+0, 138); }
+
+.save-pill.saving::before { background: rgb(245, 158, 11); }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background=
+: rgb(30, 41, 59); padding: 4px; border-radius: 10px; }
+
+.tab-btn { border-width: medium; border-style: none; border-color: currentc=
+olor; border-image: none; background: transparent; color: rgb(203, 213, 225=
+); padding: 9px 10px; border-radius: 7px; font-size: 14px; font-weight: 700=
+; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+.tab-btn.active { background: var(--primary); color: rgb(255, 255, 255); bo=
+x-shadow: rgba(37, 99, 235, 0.4) 0px 2px 6px; }
+
+.tab-count { background: rgba(255, 255, 255, 0.2); padding: 1px 7px; border=
+-radius: 99px; font-size: 12px; }
+
+.container { max-width: 720px; margin: 0px auto; padding: 12px 12px 48px; d=
+isplay: flex; flex-direction: column; gap: 12px; }
+
+.card { background: var(--card); border: 1px solid var(--border-light); bor=
+der-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+
+.card.amber { border-color: var(--amber-border); }
+
+.card.amber .card-head { background: var(--amber-soft); color: var(--amber)=
+; border-bottom-color: var(--amber-border); }
+
+.card.blue { border-color: var(--primary-border); }
+
+.card.blue .card-head { background: var(--primary-soft); color: rgb(30, 64,=
+ 175); border-bottom-color: var(--primary-border); }
+
+.card.editing { border: 2px solid var(--primary); }
+
+.card-head { background: var(--card-2); border-bottom: 1px solid var(--bord=
+er-light); padding: 10px 14px; font-size: 12.5px; font-weight: 800; text-tr=
+ansform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: f=
+lex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.card-body { padding: 14px; display: flex; flex-direction: column; gap: 12p=
+x; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+@media (max-width: 520px) {
+  .grid-2.stack-sm { grid-template-columns: 1fr; }
+}
+
+.fld { display: flex; flex-direction: column; gap: 5px; min-width: 0px; }
+
+.fld label { font-size: 12.5px; font-weight: 700; color: var(--muted); disp=
+lay: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+.req { color: var(--danger); font-weight: 900; }
+
+.hint { font-size: 12px; color: var(--subtle); margin-top: -2px; }
+
+.input, select.input, textarea.input { width: 100%; min-height: 44px; paddi=
+ng: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; backg=
+round: rgb(255, 255, 255); font-size: 16px; outline: none; transition: bord=
+er-color 0.12s; }
+
+.input:focus { border-color: var(--primary); box-shadow: rgba(37, 99, 235, =
+0.14) 0px 0px 0px 3px; }
+
+textarea.input { min-height: 78px; resize: vertical; }
+
+.row-inline { display: flex; gap: 6px; align-items: stretch; }
+
+.row-inline .input { flex: 1 1 0%; min-width: 0px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; =
+gap: 7px; min-height: 44px; padding: 10px 14px; border-radius: 9px; border:=
+ 1.5px solid var(--border); background: rgb(255, 255, 255); color: var(--te=
+xt); font-size: 14.5px; font-weight: 700; transition: 0.12s; }
+
+.btn:active { transform: scale(0.985); }
+
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn.sm { min-height: 36px; padding: 6px 11px; font-size: 13px; border-radi=
+us: 7px; }
+
+.btn.xs { min-height: 30px; padding: 4px 9px; font-size: 12px; border-radiu=
+s: 6px; }
+
+.btn.primary { background: var(--primary); border-color: var(--primary); co=
+lor: rgb(255, 255, 255); }
+
+.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+.btn.success { background: var(--success); border-color: var(--success); co=
+lor: rgb(255, 255, 255); }
+
+.btn.danger { background: rgb(255, 255, 255); border-color: rgb(252, 165, 1=
+65); color: var(--danger); }
+
+.btn.danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+.btn.soft { background: var(--primary-soft); border-color: var(--primary-bo=
+rder); color: rgb(29, 78, 216); }
+
+.btn.full { width: 100%; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip { min-height: 34px; padding: 6px 11px; border-radius: 99px; border: 1=
+.5px solid var(--border); background: var(--card-2); color: var(--text); fo=
+nt-size: 13px; font-weight: 700; }
+
+.chip.active { background: var(--primary); border-color: var(--primary); co=
+lor: rgb(255, 255, 255); }
+
+.chip.big { min-height: 44px; border-radius: 9px; padding: 9px 12px; font-s=
+ize: 14px; flex: 1 1 auto; text-align: center; }
+
+.pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px=
+; }
+
+@media (min-width: 560px) {
+  .pill-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pill-opt { min-height: 46px; padding: 8px 10px; border-radius: 9px; border=
+: 1.5px solid var(--border); background: rgb(255, 255, 255); color: var(--t=
+ext); font-size: 13.5px; font-weight: 700; text-align: center; display: fle=
+x; align-items: center; justify-content: center; }
+
+.pill-opt.active { background: var(--primary); border-color: var(--primary)=
+; color: rgb(255, 255, 255); box-shadow: rgba(37, 99, 235, 0.3) 0px 2px 6px=
+; }
+
+.pill-opt.amber.active { background: rgb(217, 119, 6); border-color: rgb(21=
+7, 119, 6); color: rgb(255, 255, 255); }
+
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.photo-box { border: 2px dashed var(--border); border-radius: 10px; backgro=
+und: var(--card-2); padding: 8px; display: flex; flex-direction: column; ga=
+p: 7px; }
+
+.photo-box.filled { border-style: solid; border-color: rgb(134, 239, 172); =
+background: var(--success-soft); }
+
+.photo-label { font-size: 12px; font-weight: 800; display: flex; justify-co=
+ntent: space-between; align-items: center; }
+
+.photo-label .ok { color: var(--success); font-size: 11px; }
+
+.photo-drop { min-height: 128px; background: rgb(255, 255, 255); border-rad=
+ius: 7px; border: 1px solid var(--border-light); display: flex; flex-direct=
+ion: column; align-items: center; justify-content: center; text-align: cent=
+er; padding: 12px; gap: 5px; cursor: pointer; }
+
+.photo-drop .ico { font-size: 28px; }
+
+.photo-drop strong { font-size: 13px; color: var(--primary); }
+
+.photo-drop span { font-size: 11.5px; color: var(--subtle); }
+
+.photo-box img { width: 100%; height: 140px; object-fit: cover; border-radi=
+us: 7px; cursor: zoom-in; border: 1px solid var(--border-light); background=
+: rgb(226, 232, 240); }
+
+.photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.extra-item { border: 1px solid var(--border-light); border-radius: 8px; pa=
+dding: 7px; background: rgb(255, 255, 255); display: flex; flex-direction: =
+column; gap: 6px; }
+
+.extra-item img { width: 100%; height: 95px; object-fit: cover; border-radi=
+us: 5px; cursor: zoom-in; }
+
+.ckt-box { background: var(--card-2); border: 1px solid var(--border-light)=
+; border-radius: 9px; padding: 10px; display: flex; flex-direction: column;=
+ gap: 8px; }
+
+.ckt-head { display: flex; align-items: center; justify-content: space-betw=
+een; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+
+.badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radi=
+us: 99px; }
+
+.badge.auto { background: rgb(220, 252, 231); color: rgb(22, 101, 52); }
+
+.badge.manual { background: rgb(254, 243, 199); color: rgb(146, 64, 14); }
+
+.edit-banner { background: rgb(29, 78, 216); color: rgb(255, 255, 255); pad=
+ding: 10px 14px; border-radius: 10px; display: flex; align-items: center; j=
+ustify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 70=
+0; }
+
+.unit-item { background: rgb(255, 255, 255); border: 1px solid var(--border=
+-light); border-radius: 10px; padding: 12px; display: flex; flex-direction:=
+ column; gap: 7px; box-shadow: var(--shadow); }
+
+.unit-item-top { display: flex; align-items: flex-start; justify-content: s=
+pace-between; gap: 8px; }
+
+.unit-title { font-size: 16px; font-weight: 800; display: flex; align-items=
+: center; gap: 7px; flex-wrap: wrap; }
+
+.type-tag { font-size: 11px; font-weight: 800; color: rgb(255, 255, 255); p=
+adding: 2px 7px; border-radius: 5px; }
+
+.unit-sub { font-size: 13px; color: var(--muted); }
+
+.status-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.st-pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-ra=
+dius: 6px; background: var(--bg); color: var(--muted); }
+
+.st-pill.ok { background: rgb(220, 252, 231); color: rgb(22, 101, 52); }
+
+.st-pill.warn { background: rgb(254, 243, 199); color: rgb(146, 64, 14); }
+
+.st-pill.blue { background: rgb(219, 234, 254); color: rgb(30, 64, 175); }
+
+.unit-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6p=
+x; margin-top: 2px; }
+
+.export-box { background: linear-gradient(135deg, rgb(15, 23, 42), rgb(30, =
+58, 138)); color: rgb(255, 255, 255); border-radius: var(--radius); padding=
+: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(=
+15, 23, 42, 0.18) 0px 6px 20px; }
+
+.export-box h3 { margin: 0px; font-size: 16px; }
+
+.export-box p { margin: 0px; font-size: 13px; color: rgb(203, 213, 225); li=
+ne-height: 1.4; }
+
+.export-stats { font-size: 12.5px; font-weight: 700; color: rgb(147, 197, 2=
+53); }
+
+.modal-bg { position: fixed; inset: 0px; background: rgba(15, 23, 42, 0.6);=
+ display: none; align-items: center; justify-content: center; padding: 16px=
+; z-index: 200; }
+
+.modal-bg.open { display: flex; }
+
+.modal { background: rgb(255, 255, 255); border-radius: 12px; width: 100%; =
+max-width: 420px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.28) 0px 12p=
+x 36px; }
+
+.modal-head { padding: 12px 16px; background: var(--card-2); border-bottom:=
+ 1px solid var(--border-light); display: flex; justify-content: space-betwe=
+en; align-items: center; }
+
+.modal-head h3 { margin: 0px; font-size: 15.5px; }
+
+.modal-body { padding: 14px 16px; display: flex; flex-direction: column; ga=
+p: 12px; }
+
+.modal-foot { padding: 10px 16px; background: var(--card-2); border-top: 1p=
+x solid var(--border-light); display: flex; justify-content: flex-end; gap:=
+ 8px; }
+
+.lightbox { position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.92); d=
+isplay: none; align-items: center; justify-content: center; flex-direction:=
+ column; padding: 16px; z-index: 300; }
+
+.lightbox.open { display: flex; }
+
+.lightbox img { max-width: 96vw; max-height: 80vh; border-radius: 6px; }
+
+.lightbox-cap { color: rgb(255, 255, 255); font-size: 14px; font-weight: 70=
+0; margin-top: 10px; text-align: center; }
+
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-5=
+0%) translateY(24px); background: rgb(15, 23, 42); color: rgb(255, 255, 255=
+); padding: 10px 18px; border-radius: 99px; font-size: 13.5px; font-weight:=
+ 700; box-shadow: rgba(0, 0, 0, 0.3) 0px 8px 24px; opacity: 0; pointer-even=
+ts: none; transition: 0.2s; z-index: 400; max-width: 90vw; text-align: cent=
+er; }
+
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0px); }
+
+.save-stack { display: flex; flex-direction: column; gap: 8px; }
+
+.group-hdr { font-size: 12px; font-weight: 800; text-transform: uppercase; =
+letter-spacing: 0.04em; color: var(--muted); padding: 6px 4px 2px; display:=
+ flex; align-items: center; gap: 6px; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block=
+; }
+
+.color-dot-bar { display: inline-flex; align-items: center; gap: 6px; font-=
+size: 12px; font-weight: 700; }
+
+.knap-note { background: rgb(248, 250, 252); border: 1px dashed rgb(148, 16=
+3, 184); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var=
+(--muted); line-height: 1.4; }
+------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt------
