@@ -1,875 +1,1671 @@
-From: <Saved by Blink>
-Snapshot-Content-Location: file:///home/chronos/u-cd835374681042be1d53dfeb130d507101f88b42/MyFiles/Downloads/hvac-field-collector.html
-Subject: HVAC Field Unit Collector
-Date: Sun, 27 Dec 2026 21:49:27 GMT
-MIME-Version: 1.0
-Content-Type: multipart/related;
-	type="text/html";
-	boundary="----MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----"
-
-
-------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----
-Content-Type: text/html
-Content-ID: <frame-DCE4A10E7AD4DA79ABE9D67247B59F05@mhtml.blink>
-Content-Transfer-Encoding: quoted-printable
-Content-Location: file:///home/chronos/u-cd835374681042be1d53dfeb130d507101f88b42/MyFiles/Downloads/hvac-field-collector.html
-
-<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
-ntent=3D"text/html; charset=3DUTF-8"><link rel=3D"stylesheet" type=3D"text/=
-css" href=3D"cid:css-0a669df3-b090-4997-99ee-6e7401d74561@mhtml.blink" />
-
-<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
-0, maximum-scale=3D1.0, user-scalable=3Dno">
-<meta name=3D"apple-mobile-web-app-capable" content=3D"yes">
-<meta name=3D"apple-mobile-web-app-status-bar-style" content=3D"black-trans=
-lucent">
-<meta name=3D"theme-color" content=3D"#0f172a">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0f172a" />
 <title>HVAC Field Unit Collector</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --card-2: #f8fafc;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --header: #0f172a;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #93c5fd;
+    --success: #16a34a;
+    --success-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    font-size: 15px; line-height: 1.4;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: 16px; color: inherit; }
+  button { cursor: pointer; }
+  .hidden { display: none !important; }
 
+  /* Preview Banner */
+  #previewBanner {
+    background: #fef3c7; color: #78350f; border-bottom: 2px solid #f59e0b;
+    padding: 10px 14px; font-size: 13px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  #previewBanner button { background: none; border: none; font-size: 18px; font-weight: 700; color: #92400e; padding: 0 4px; margin-left: auto; }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50; background: var(--header); color: #fff;
+    padding: 10px 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .topbar-inner { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand-badge {
+    width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.15; }
+  .brand small { display: block; font-size: 11.5px; color: #94a3b8; font-weight: 500; }
+  .save-pill {
+    font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px;
+    background: rgba(34, 197, 94, 0.16); color: #86efac; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .save-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .save-pill.saving { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+  .save-pill.saving::before { background: #f59e0b; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #1e293b; padding: 4px; border-radius: 10px; }
+  .tab-btn {
+    border: none; background: transparent; color: #cbd5e1; padding: 9px 10px; border-radius: 7px;
+    font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,0.4); }
+  .tab-count { background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 99px; font-size: 12px; }
+
+  /* Main Container */
+  .container { max-width: 720px; margin: 0 auto; padding: 12px 12px 48px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border-light); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card.amber { border-color: var(--amber-border); }
+  .card.amber .card-head { background: var(--amber-soft); color: var(--amber); border-bottom-color: var(--amber-border); }
+  .card.blue { border-color: var(--primary-border); }
+  .card.blue .card-head { background: var(--primary-soft); color: #1e40af; border-bottom-color: var(--primary-border); }
+  .card.editing { border: 2px solid var(--primary); }
+  .card-head {
+    background: var(--card-2); border-bottom: 1px solid var(--border-light);
+    padding: 10px 14px; font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .card-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid-2.stack-sm { grid-template-columns: 1fr; } }
+
+  /* Form controls */
+  .fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .fld label {
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .req { color: var(--danger); font-weight: 900; }
+  .hint { font-size: 12px; color: var(--subtle); margin-top: -2px; }
+  .input, select.input, textarea.input {
+    width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 8px; background: #fff; font-size: 16px; outline: none; transition: border-color 0.12s;
+  }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+  textarea.input { min-height: 78px; resize: vertical; }
+  .row-inline { display: flex; gap: 6px; align-items: stretch; }
+  .row-inline .input { flex: 1; min-width: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; padding: 10px 14px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--text); font-size: 14.5px; font-weight: 700; transition: all 0.12s;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn.sm { min-height: 36px; padding: 6px 11px; font-size: 13px; border-radius: 7px; }
+  .btn.xs { min-height: 30px; padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn.success { background: var(--success); border-color: var(--success); color: #fff; }
+  .btn.danger { background: #fff; border-color: #fca5a5; color: var(--danger); }
+  .btn.danger:hover:not(:disabled) { background: var(--danger-soft); }
+  .btn.soft { background: var(--primary-soft); border-color: var(--primary-border); color: #1d4ed8; }
+  .btn.full { width: 100%; }
+
+  /* Quick-tap chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    min-height: 34px; padding: 6px 11px; border-radius: 99px; border: 1.5px solid var(--border);
+    background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700;
+  }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.big { min-height: 44px; border-radius: 9px; padding: 9px 12px; font-size: 14px; flex: 1 1 auto; text-align: center; }
+
+  .pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .pill-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pill-opt {
+    min-height: 46px; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--text); font-size: 13.5px; font-weight: 700; text-align: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pill-opt.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
+  .pill-opt.amber.active { background: #d97706; border-color: #d97706; color: #fff; }
+
+  /* Photos */
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo-box {
+    border: 2px dashed var(--border); border-radius: 10px; background: var(--card-2);
+    padding: 8px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .photo-box.filled { border-style: solid; border-color: #86efac; background: var(--success-soft); }
+  .photo-label { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .photo-label .ok { color: var(--success); font-size: 11px; }
+  .photo-drop {
+    min-height: 128px; background: #fff; border-radius: 7px; border: 1px solid var(--border-light);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 12px; gap: 5px; cursor: pointer;
+  }
+  .photo-drop .ico { font-size: 28px; }
+  .photo-drop strong { font-size: 13px; color: var(--primary); }
+  .photo-drop span { font-size: 11.5px; color: var(--subtle); }
+  .photo-box img {
+    width: 100%; height: 140px; object-fit: cover; border-radius: 7px; cursor: zoom-in;
+    border: 1px solid var(--border-light); background: #e2e8f0;
+  }
+  .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .extra-item { border: 1px solid var(--border-light); border-radius: 8px; padding: 7px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .extra-item img { width: 100%; height: 95px; object-fit: cover; border-radius: 5px; cursor: zoom-in; }
+
+  /* Circuits */
+  .ckt-box { background: var(--card-2); border: 1px solid var(--border-light); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .ckt-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+  .badge.auto { background: #dcfce7; color: #166534; }
+  .badge.manual { background: #fef3c7; color: #92400e; }
+
+  /* Edit Banner */
+  .edit-banner {
+    background: #1d4ed8; color: #fff; padding: 10px 14px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700;
+  }
+
+  /* Saved Unit List */
+  .unit-item {
+    background: #fff; border: 1px solid var(--border-light); border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow);
+  }
+  .unit-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .unit-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .type-tag { font-size: 11px; font-weight: 800; color: #fff; padding: 2px 7px; border-radius: 5px; }
+  .unit-sub { font-size: 13px; color: var(--muted); }
+  .status-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .st-pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--bg); color: var(--muted); }
+  .st-pill.ok { background: #dcfce7; color: #166534; }
+  .st-pill.warn { background: #fef3c7; color: #92400e; }
+  .st-pill.blue { background: #dbeafe; color: #1e40af; }
+  .unit-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 2px; }
+
+  .export-box {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+    border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.18);
+  }
+  .export-box h3 { margin: 0; font-size: 16px; }
+  .export-box p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+  .export-stats { font-size: 12.5px; font-weight: 700; color: #93c5fd; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 200;
+  }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 420px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.28); }
+  .modal-head { padding: 12px 16px; background: var(--card-2); border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+  .modal-head h3 { margin: 0; font-size: 15.5px; }
+  .modal-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-foot { padding: 10px 16px; background: var(--card-2); border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none;
+    align-items: center; justify-content: center; flex-direction: column; padding: 16px; z-index: 300;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 80vh; border-radius: 6px; }
+  .lightbox-cap { color: #fff; font-size: 14px; font-weight: 700; margin-top: 10px; text-align: center; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(24px);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13.5px;
+    font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.3); opacity: 0; pointer-events: none;
+    transition: all 0.2s; z-index: 400; max-width: 90vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .save-stack { display: flex; flex-direction: column; gap: 8px; }
+  .group-hdr {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); padding: 6px 4px 2px; display: flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .color-dot-bar { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .knap-note {
+    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px;
+    font-size: 12px; color: var(--muted); line-height: 1.4;
+  }
+</style>
 </head>
 <body>
 
-<div id=3D"previewBanner" class=3D"hidden">
-  <span>=E2=9A=A0=EF=B8=8F <strong>Preview Mode:</strong> Open this tool fr=
-om a web link (or download &amp; open in Chrome/Safari on a computer) so ph=
-otos save and exports work properly.</span>
-  <button id=3D"btnClosePreview">=C3=97</button>
+<div id="previewBanner" class="hidden">
+  <span>⚠️ <strong>Preview Mode:</strong> Open this tool from a web link (or download &amp; open in Chrome/Safari on a computer) so photos save and exports work properly.</span>
+  <button id="btnClosePreview">&times;</button>
 </div>
 
-<header class=3D"topbar">
-  <div class=3D"topbar-inner">
-    <div class=3D"brand-row">
-      <div class=3D"brand">
-        <div class=3D"brand-badge">=F0=9F=93=8B</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-badge">📋</div>
         <div>
           <h1>HVAC Field Collector</h1>
-          <small>Works offline =C2=B7 Saves on device</small>
+          <small>Works offline · Saves on device</small>
         </div>
       </div>
-      <span class=3D"save-pill" id=3D"savePill">Saved</span>
+      <span class="save-pill" id="savePill">Saved</span>
     </div>
-    <div class=3D"tabs">
-      <button class=3D"tab-btn active" id=3D"tabForm">=EF=BC=8B Add Unit</b=
-utton>
-      <button class=3D"tab-btn" id=3D"tabList">=F0=9F=93=A6 Saved &amp; Sen=
-d <span class=3D"tab-count" id=3D"tabCount">0</span></button>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabForm">＋ Add Unit</button>
+      <button class="tab-btn" id="tabList">📦 Saved &amp; Send <span class="tab-count" id="tabCount">0</span></button>
     </div>
   </div>
 </header>
 
-<main class=3D"container">
+<main class="container">
   <!-- Persistent Job / Customer Card -->
-  <section class=3D"card blue">
-    <div class=3D"card-head">
-      <span>=F0=9F=8F=A2 Job &amp; Customer</span>
-      <span id=3D"jobSummary" style=3D"text-transform:none;font-weight:700;=
-">0 units logged</span>
+  <section class="card blue">
+    <div class="card-head">
+      <span>🏢 Job &amp; Customer</span>
+      <span id="jobSummary" style="text-transform:none;font-weight:700;"></span>
     </div>
-    <div class=3D"card-body">
-      <div class=3D"fld">
-        <label>Customer / Business <span class=3D"req">*</span></label>
-        <div class=3D"row-inline">
-          <select class=3D"input" id=3D"selCustomer"><option value=3D"cust-=
-knapheide-1848">Knapheide =E2=80=94 1848 Westphalia</option><option value=
-=3D"cust-adm-quincy">ADM =E2=80=94 Quincy</option><option value=3D"cust-far=
-m-home">Farm &amp; Home Supply</option></select>
-          <button class=3D"btn soft sm" type=3D"button" id=3D"btnNewCustome=
-r">=EF=BC=8B New</button>
+    <div class="card-body">
+      <div class="fld">
+        <label>Customer / Business <span class="req">*</span></label>
+        <div class="row-inline">
+          <select class="input" id="selCustomer"></select>
+          <button class="btn soft sm" type="button" id="btnNewCustomer">＋ New</button>
         </div>
       </div>
-      <div class=3D"grid-2 stack-sm">
-        <div class=3D"fld">
-          <label>Area / Roof Level <span class=3D"req">*</span></label>
-          <div class=3D"row-inline">
-            <select class=3D"input" id=3D"selArea"><option value=3D"area-01=
-">01 =C2=B7 Level 1 =E2=80=94 Lowest Roof</option><option value=3D"area-02"=
->02 =C2=B7 Level 2 =E2=80=94 Lower-Mid Roof</option><option value=3D"area-0=
-3">03 =C2=B7 Level 3 =E2=80=94 Main Roof</option><option value=3D"area-04">=
-04 =C2=B7 Level 4 =E2=80=94 High Roof</option><option value=3D"area-05">05 =
-=C2=B7 Interior / Mechanical</option></select>
-            <button class=3D"btn soft sm" type=3D"button" id=3D"btnNewArea"=
->=EF=BC=8B Area</button>
+      <div class="grid-2 stack-sm">
+        <div class="fld">
+          <label>Area / Roof Level <span class="req">*</span></label>
+          <div class="row-inline">
+            <select class="input" id="selArea"></select>
+            <button class="btn soft sm" type="button" id="btnNewArea">＋ Area</button>
           </div>
         </div>
-        <div class=3D"fld">
+        <div class="fld">
           <label>Tech Name (optional)</label>
-          <input class=3D"input" id=3D"inpTech" type=3D"text" placeholder=
-=3D"Your name">
+          <input class="input" id="inpTech" type="text" placeholder="Your name" />
         </div>
       </div>
-      <div id=3D"knapHint" class=3D"knap-note">
+      <div id="knapHint" class="knap-note hidden">
         <strong>Knapheide Roof Levels:</strong>
-        <span style=3D"color:#16a34a;font-weight:800;">01 Lowest</span> (we=
-st end of south wing) =C2=B7
-        <span style=3D"color:#2563eb;font-weight:800;">02 Lower-Mid</span> =
-(south wing) =C2=B7
-        <span style=3D"color:#d97706;font-weight:800;">03 Main Roof</span> =
-(main plant) =C2=B7
-        <span style=3D"color:#dc2626;font-weight:800;">04 High Roof</span> =
-(raised center-east bay).
+        <span style="color:#16a34a;font-weight:800;">01 Lowest</span> (west end of south wing) ·
+        <span style="color:#2563eb;font-weight:800;">02 Lower-Mid</span> (south wing) ·
+        <span style="color:#d97706;font-weight:800;">03 Main Roof</span> (main plant) ·
+        <span style="color:#dc2626;font-weight:800;">04 High Roof</span> (raised center-east bay).
         <em>East end of south wing is demolished.</em>
       </div>
     </div>
   </section>
 
-  <!-- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D FORM VI=
-EW =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D -->
-  <div id=3D"viewForm" style=3D"display:flex;flex-direction:column;gap:12px=
-;">
-    <div id=3D"editBanner" class=3D"edit-banner hidden">
-      <span id=3D"editBannerText">Editing Unit</span>
-      <button class=3D"btn xs" type=3D"button" id=3D"btnCancelEdit">Cancel<=
-/button>
+  <!-- ==================== FORM VIEW ==================== -->
+  <div id="viewForm" style="display:flex;flex-direction:column;gap:12px;">
+    <div id="editBanner" class="edit-banner hidden">
+      <span id="editBannerText">Editing Unit</span>
+      <button class="btn xs" type="button" id="btnCancelEdit">Cancel</button>
     </div>
 
     <!-- 1. Unit ID & Photos -->
-    <section class=3D"card">
-      <div class=3D"card-head"><span>1. Unit ID &amp; Photos</span><span st=
-yle=3D"font-weight:600;text-transform:none;">Snap photos first!</span></div=
->
-      <div class=3D"card-body">
-        <div class=3D"grid-2 stack-sm">
-          <div class=3D"fld">
-            <label>System / Unit ID <span class=3D"req">*</span></label>
-            <input class=3D"input" id=3D"fTag" type=3D"text" placeholder=3D=
-"e.g., RTU-01 or AC-04-ODU" autocomplete=3D"off">
+    <section class="card">
+      <div class="card-head"><span>1. Unit ID &amp; Photos</span><span style="font-weight:600;text-transform:none;">Snap photos first!</span></div>
+      <div class="card-body">
+        <div class="grid-2 stack-sm">
+          <div class="fld">
+            <label>System / Unit ID <span class="req">*</span></label>
+            <input class="input" id="fTag" type="text" placeholder="e.g., RTU-01 or AC-04-ODU" autocomplete="off" />
           </div>
-          <div class=3D"fld">
+          <div class="fld">
             <label>Equipment Type</label>
-            <select class=3D"input" id=3D"fType"><option value=3D"RTU">RTU =
-(Rooftop)</option><option value=3D"MS">Mini-Split / Split</option><option v=
-alue=3D"WIN">Window AC</option><option value=3D"PTAC">PTAC Unit</option><op=
-tion value=3D"AHU">AHU / Air Handler</option><option value=3D"MAU">MAU / Ma=
-ke-Up Air</option><option value=3D"WSHP">Water-Source Heat Pump</option><op=
-tion value=3D"COND">Condenser</option><option value=3D"UH">Unit Heater</opt=
-ion><option value=3D"TH">Tube Heater</option><option value=3D"EF">Exhaust F=
-an</option><option value=3D"BLR">Boiler</option><option value=3D"CHL">Chill=
-er</option><option value=3D"FTU">FTU / VAV Box</option><option value=3D"OTH=
-">Other</option></select>
+            <select class="input" id="fType"></select>
           </div>
         </div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>Split System Component</label>
-          <select class=3D"input" id=3D"fComponent"><option value=3D"SINGLE=
-">Single / Packaged Unit</option><option value=3D"ODU">ODU (Outdoor Unit)</=
-option><option value=3D"IDU">IDU (Indoor Unit)</option><option value=3D"IDU=
--1">IDU-1 (Indoor #1)</option><option value=3D"IDU-2">IDU-2 (Indoor #2)</op=
-tion><option value=3D"IDU-3">IDU-3 (Indoor #3)</option><option value=3D"IDU=
--4">IDU-4 (Indoor #4)</option><option value=3D"OTHER">Other Component</opti=
-on></select>
-          <div class=3D"hint">For split systems, enter ODU and IDU as separ=
-ate units using the same ID (e.g., <strong>AC-04-ODU</strong> &amp; <strong=
->AC-04-IDU</strong>).</div>
+          <select class="input" id="fComponent"></select>
+          <div class="hint">For split systems, enter ODU and IDU as separate units using the same ID (e.g., <strong>AC-04-ODU</strong> &amp; <strong>AC-04-IDU</strong>).</div>
         </div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>Where is it on the map? (Landmark)</label>
-          <input class=3D"input" id=3D"fLandmark" type=3D"text" placeholder=
-=3D"e.g., NW corner near hatch, 2nd brown unit from left">
+          <input class="input" id="fLandmark" type="text" placeholder="e.g., NW corner near hatch, 2nd brown unit from left" />
         </div>
 
-        <div class=3D"photo-grid">
-          <div class=3D"photo-box" id=3D"boxDataTag">
-          <div class=3D"photo-label"><span>Data Tag Photo</span></div>
-          <div class=3D"photo-drop" data-pick=3D"dataTag">
-            <span class=3D"ico">=F0=9F=93=B7</span>
-            <strong>Tap for Photo</strong>
-            <span>Close-up of nameplate</span>
-          </div>
-        </div>
-          <div class=3D"photo-box" id=3D"boxLocation">
-          <div class=3D"photo-label"><span>Location Photo</span></div>
-          <div class=3D"photo-drop" data-pick=3D"location">
-            <span class=3D"ico">=F0=9F=93=B7</span>
-            <strong>Tap for Photo</strong>
-            <span>Step back to show unit</span>
-          </div>
-        </div>
+        <div class="photo-grid">
+          <div class="photo-box" id="boxDataTag"></div>
+          <div class="photo-box" id="boxLocation"></div>
         </div>
 
-        <div id=3D"extraPhotosWrap" class=3D"hidden" style=3D"display:flex;=
-flex-direction:column;gap:8px;">
-          <div style=3D"font-size:12px;font-weight:800;color:var(--muted);"=
->EXTRA PHOTOS</div>
-          <div class=3D"extra-grid" id=3D"extraPhotosGrid"></div>
+        <div id="extraPhotosWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:12px;font-weight:800;color:var(--muted);">EXTRA PHOTOS</div>
+          <div class="extra-grid" id="extraPhotosGrid"></div>
         </div>
-        <button class=3D"btn sm" type=3D"button" id=3D"btnAddExtra">=EF=BC=
-=8B Add Extra Photo (wiring, belts, filters)</button>
+        <button class="btn sm" type="button" id="btnAddExtra">＋ Add Extra Photo (wiring, belts, filters)</button>
       </div>
     </section>
 
     <!-- 2. Make / Model / Serial -->
-    <section class=3D"card">
-      <div class=3D"card-head"><span>2. Nameplate Info</span><span style=3D=
-"font-weight:600;text-transform:none;">Blank =3D read from photo</span></di=
-v>
-      <div class=3D"card-body">
-        <div class=3D"fld">
+    <section class="card">
+      <div class="card-head"><span>2. Nameplate Info</span><span style="font-weight:600;text-transform:none;">Blank = read from photo</span></div>
+      <div class="card-body">
+        <div class="fld">
           <label>Make / Manufacturer</label>
-          <input class=3D"input" id=3D"fMake" type=3D"text" placeholder=3D"=
-e.g., Trane, Carrier, Aaon, York">
+          <input class="input" id="fMake" type="text" placeholder="e.g., Trane, Carrier, Aaon, York" />
         </div>
-        <div class=3D"grid-2 stack-sm">
-          <div class=3D"fld">
+        <div class="grid-2 stack-sm">
+          <div class="fld">
             <label>Model #</label>
-            <input class=3D"input" id=3D"fModel" type=3D"text" placeholder=
-=3D"Model number" autocapitalize=3D"characters">
+            <input class="input" id="fModel" type="text" placeholder="Model number" autocapitalize="characters" />
           </div>
-          <div class=3D"fld">
+          <div class="fld">
             <label>Serial #</label>
-            <input class=3D"input" id=3D"fSerial" type=3D"text" placeholder=
-=3D"Serial number" autocapitalize=3D"characters">
+            <input class="input" id="fSerial" type="text" placeholder="Serial number" autocapitalize="characters" />
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3. Specs & Controls -->
-    <section class=3D"card">
-      <div class=3D"card-head"><span>3. Unit Specs &amp; Controls</span></d=
-iv>
-      <div class=3D"card-body">
-        <div class=3D"fld">
+    <section class="card">
+      <div class="card-head"><span>3. Unit Specs &amp; Controls</span></div>
+      <div class="card-body">
+        <div class="fld">
           <label>Voltage</label>
-          <input class=3D"input" id=3D"fVoltage" type=3D"text" placeholder=
-=3D"e.g., 460V / 3Ph">
-          <div class=3D"chips" id=3D"chipsVoltage"><button class=3D"chip" t=
-ype=3D"button" data-volt=3D"120V">120V</button><button class=3D"chip" type=
-=3D"button" data-volt=3D"208/230V 1Ph">208/230V 1Ph</button><button class=
-=3D"chip" type=3D"button" data-volt=3D"208/230V 3Ph">208/230V 3Ph</button><=
-button class=3D"chip" type=3D"button" data-volt=3D"460V 3Ph">460V 3Ph</butt=
-on><button class=3D"chip" type=3D"button" data-volt=3D"480V 3Ph">480V 3Ph</=
-button></div>
+          <input class="input" id="fVoltage" type="text" placeholder="e.g., 460V / 3Ph" />
+          <div class="chips" id="chipsVoltage"></div>
         </div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>Control Type</label>
-          <div class=3D"pill-grid" id=3D"pillsControl"><button class=3D"pil=
-l-opt" type=3D"button" data-ctrl=3D"BAS">BAS</button><button class=3D"pill-=
-opt" type=3D"button" data-ctrl=3D"Thermostat">Thermostat</button><button cl=
-ass=3D"pill-opt" type=3D"button" data-ctrl=3D"BAS + Thermostat">BAS + Therm=
-ostat</button><button class=3D"pill-opt" type=3D"button" data-ctrl=3D"Stand=
-alone / Other">Standalone / Other</button></div>
+          <div class="pill-grid" id="pillsControl"></div>
         </div>
 
-        <div class=3D"grid-2">
-          <div class=3D"fld">
+        <div class="grid-2">
+          <div class="fld">
             <label>Refrigerant Type</label>
-            <input class=3D"input" id=3D"fRefrig" type=3D"text" list=3D"ref=
-rigList" placeholder=3D"e.g., R-410A">
+            <input class="input" id="fRefrig" type="text" list="refrigList" placeholder="e.g., R-410A" />
           </div>
-          <div class=3D"fld">
+          <div class="fld">
             <label># of Circuits</label>
-            <input class=3D"input" id=3D"fCircuits" type=3D"number" inputmo=
-de=3D"numeric" min=3D"0" max=3D"20" placeholder=3D"e.g., 2">
+            <input class="input" id="fCircuits" type="number" inputmode="numeric" min="0" max="20" placeholder="e.g., 2" />
           </div>
         </div>
-        <div class=3D"chips" id=3D"chipsRefrig"><button class=3D"chip" type=
-=3D"button" data-ref=3D"R-410A">R-410A</button><button class=3D"chip" type=
-=3D"button" data-ref=3D"R-22">R-22</button><button class=3D"chip" type=3D"b=
-utton" data-ref=3D"R-454B">R-454B</button><button class=3D"chip" type=3D"bu=
-tton" data-ref=3D"R-32">R-32</button><button class=3D"chip" type=3D"button"=
- data-ref=3D"R-407C">R-407C</button><button class=3D"chip" type=3D"button" =
-data-ref=3D"R-134a">R-134a</button><button class=3D"chip" type=3D"button" d=
-ata-ref=3D"N/A">N/A</button></div>
+        <div class="chips" id="chipsRefrig"></div>
 
-        <div id=3D"circuitWrap" class=3D"hidden"></div>
+        <div id="circuitWrap" class="hidden"></div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>
             <span>Total Refrigerant Charge</span>
-            <span id=3D"totalBadge"></span>
+            <span id="totalBadge"></span>
           </label>
-          <input class=3D"input" id=3D"fTotalCharge" type=3D"text" placehol=
-der=3D"Auto-sums circuits (or type total)">
+          <input class="input" id="fTotalCharge" type="text" placeholder="Auto-sums circuits (or type total)" />
         </div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>Filter Size(s) &amp; Qty</label>
-          <input class=3D"input" id=3D"fFilters" type=3D"text" placeholder=
-=3D"e.g., (4) 20=C3=9725=C3=972 MERV 8">
+          <input class="input" id="fFilters" type="text" placeholder="e.g., (4) 20×25×2 MERV 8" />
         </div>
 
-        <div class=3D"fld">
+        <div class="fld">
           <label>
             <span>Belt Size(s) &amp; Qty</span>
-            <button class=3D"btn xs" type=3D"button" id=3D"btnDirectDrive">=
-Direct Drive / None</button>
+            <button class="btn xs" type="button" id="btnDirectDrive">Direct Drive / None</button>
           </label>
-          <input class=3D"input" id=3D"fBelts" type=3D"text" placeholder=3D=
-"e.g., (1) A48 or Direct Drive">
+          <input class="input" id="fBelts" type="text" placeholder="e.g., (1) A48 or Direct Drive" />
         </div>
       </div>
     </section>
 
     <!-- 4. Location & Access -->
-    <section class=3D"card amber">
-      <div class=3D"card-head"><span>4. Location &amp; Access Required</spa=
-n></div>
-      <div class=3D"card-body">
-        <div class=3D"fld">
+    <section class="card amber">
+      <div class="card-head"><span>4. Location &amp; Access Required</span></div>
+      <div class="card-body">
+        <div class="fld">
           <label>Location of Unit</label>
-          <div class=3D"pill-grid cols-3" id=3D"pillsLocation"><button clas=
-s=3D"pill-opt" type=3D"button" data-loc=3D"On Ground">On Ground</button><bu=
-tton class=3D"pill-opt active" type=3D"button" data-loc=3D"On Roof">On Roof=
-</button><button class=3D"pill-opt" type=3D"button" data-loc=3D"On Wall">On=
- Wall</button><button class=3D"pill-opt" type=3D"button" data-loc=3D"Hangin=
-g Unit">Hanging Unit</button><button class=3D"pill-opt" type=3D"button" dat=
-a-loc=3D"In Maintenance Closet">In Maintenance Closet</button><button class=
-=3D"pill-opt" type=3D"button" data-loc=3D"In Basement">In Basement</button>=
-</div>
+          <div class="pill-grid cols-3" id="pillsLocation"></div>
         </div>
-        <div class=3D"fld">
+        <div class="fld">
           <label>Access Required</label>
-          <div class=3D"pill-grid" id=3D"pillsAccess"><button class=3D"pill=
--opt amber" type=3D"button" data-acc=3D"Walk Up To">Walk Up To</button><but=
-ton class=3D"pill-opt amber" type=3D"button" data-acc=3D"Stationary Ladder"=
->Stationary Ladder</button><button class=3D"pill-opt amber" type=3D"button"=
- data-acc=3D"Extension Ladder">Extension Ladder</button><button class=3D"pi=
-ll-opt amber" type=3D"button" data-acc=3D"Step Ladder">Step Ladder</button>=
-</div>
+          <div class="pill-grid" id="pillsAccess"></div>
         </div>
-        <div class=3D"fld hidden" id=3D"ladderWrap">
-          <label>Step Ladder Height Required <span class=3D"req">*</span></=
-label>
-          <div class=3D"chips" id=3D"chipsLadder"><button class=3D"chip" ty=
-pe=3D"button" data-lad=3D"4 ft">4 ft</button><button class=3D"chip" type=3D=
-"button" data-lad=3D"6 ft">6 ft</button><button class=3D"chip" type=3D"butt=
-on" data-lad=3D"8 ft">8 ft</button><button class=3D"chip" type=3D"button" d=
-ata-lad=3D"10 ft">10 ft</button><button class=3D"chip" type=3D"button" data=
--lad=3D"12 ft">12 ft</button><button class=3D"chip" type=3D"button" data-la=
-d=3D"14 ft">14 ft</button><button class=3D"chip" type=3D"button" data-lad=
-=3D"16 ft">16 ft</button></div>
-          <input class=3D"input" id=3D"fLadderHeight" type=3D"text" placeho=
-lder=3D"Or type custom height (e.g., 10 ft)" style=3D"margin-top:4px;">
+        <div class="fld hidden" id="ladderWrap">
+          <label>Step Ladder Height Required <span class="req">*</span></label>
+          <div class="chips" id="chipsLadder"></div>
+          <input class="input" id="fLadderHeight" type="text" placeholder="Or type custom height (e.g., 10 ft)" style="margin-top:4px;" />
         </div>
       </div>
     </section>
 
     <!-- 5. Notes -->
-    <section class=3D"card">
-      <div class=3D"card-head"><span>5. Notes (Optional)</span></div>
-      <div class=3D"card-body">
-        <div class=3D"fld">
-          <textarea class=3D"input" id=3D"fNotes" placeholder=3D"What room/=
-area it serves, disconnect/breaker panel, safety notes, quirks..."></textar=
-ea>
+    <section class="card">
+      <div class="card-head"><span>5. Notes (Optional)</span></div>
+      <div class="card-body">
+        <div class="fld">
+          <textarea class="input" id="fNotes" placeholder="What room/area it serves, disconnect/breaker panel, safety notes, quirks..."></textarea>
         </div>
       </div>
     </section>
 
     <!-- Save Buttons -->
-    <div class=3D"save-stack">
-      <button class=3D"btn success full" type=3D"button" id=3D"btnSaveNext"=
- style=3D"min-height:52px;font-size:16px;">=E2=9C=85 Save Unit &amp; Next</=
-button>
-      <div class=3D"grid-2 stack-sm">
-        <button class=3D"btn soft full" type=3D"button" id=3D"btnSaveCopy">=
-=E2=A7=89 Save &amp; Copy Specs</button>
-        <button class=3D"btn soft full" type=3D"button" id=3D"btnSavePair">=
-=F0=9F=94=97 Save &amp; Add Paired IDU/ODU</button>
+    <div class="save-stack">
+      <button class="btn success full" type="button" id="btnSaveNext" style="min-height:52px;font-size:16px;">✅ Save Unit &amp; Next</button>
+      <div class="grid-2 stack-sm">
+        <button class="btn soft full" type="button" id="btnSaveCopy">⧉ Save &amp; Copy Specs</button>
+        <button class="btn soft full" type="button" id="btnSavePair">🔗 Save &amp; Add Paired IDU/ODU</button>
       </div>
-      <button class=3D"btn full" type=3D"button" id=3D"btnResetForm" style=
-=3D"color:var(--subtle);">Clear Form</button>
+      <button class="btn full" type="button" id="btnResetForm" style="color:var(--subtle);">Clear Form</button>
     </div>
   </div>
 
-  <!-- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D SAVED L=
-IST & EXPORT VIEW =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D -->
-  <div id=3D"viewList" class=3D"hidden" style=3D"display:flex;flex-directio=
-n:column;gap:12px;">
-    <section class=3D"export-box" id=3D"exportBox">
-      <h3 id=3D"exportTitle">Send: Knapheide =E2=80=94 1848 Westphalia</h3>
-      <p>Exports <strong>all saved units and photos</strong> for the select=
-ed customer into one file that drops straight into the Unit Map Editor (or =
-upload directly to Gemini).</p>
-      <div class=3D"export-stats" id=3D"exportStats">0 units =C2=B7 0 photo=
-s =C2=B7 ~0.0 MB package</div>
-      <div class=3D"save-stack" style=3D"margin-top:4px;">
-        <button class=3D"btn primary full" type=3D"button" id=3D"btnSharePk=
-g" style=3D"min-height:48px;background:#3b82f6;border-color:#60a5fa;">=F0=
-=9F=93=A4 Share / Send Package to Office</button>
-        <div class=3D"grid-2">
-          <button class=3D"btn sm full" type=3D"button" id=3D"btnDownloadJs=
-on">=F0=9F=92=BE Save .JSON File</button>
-          <button class=3D"btn sm full" type=3D"button" id=3D"btnDownloadCs=
-v">=F0=9F=93=8A Save .CSV (Excel)</button>
+  <!-- ==================== SAVED LIST & EXPORT VIEW ==================== -->
+  <div id="viewList" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+    <section class="export-box" id="exportBox">
+      <h3 id="exportTitle">Send Data to Office</h3>
+      <p>Exports <strong>all saved units and photos</strong> for the selected customer into one file that drops straight into the Unit Map Editor (or upload directly to Gemini).</p>
+      <div class="export-stats" id="exportStats">0 units · 0 photos</div>
+      <div class="save-stack" style="margin-top:4px;">
+        <button class="btn primary full" type="button" id="btnSharePkg" style="min-height:48px;background:#3b82f6;border-color:#60a5fa;">📤 Share / Send Package to Office</button>
+        <div class="grid-2">
+          <button class="btn sm full" type="button" id="btnDownloadJson">💾 Save .JSON File</button>
+          <button class="btn sm full" type="button" id="btnDownloadCsv">📊 Save .CSV (Excel)</button>
         </div>
       </div>
     </section>
 
-    <div id=3D"savedListWrap" style=3D"display:flex;flex-direction:column;g=
-ap:8px;">
-        <div class=3D"card" style=3D"padding:28px;text-align:center;color:v=
-ar(--subtle);">
-          <div style=3D"font-size:32px;margin-bottom:6px;">=F0=9F=93=8B</di=
-v>
-          <strong>No units saved for Knapheide =E2=80=94 1848 Westphalia ye=
-t.</strong><br>
-          Tap <strong>=EF=BC=8B Add Unit</strong> above to start collecting=
-.
-        </div>
-      </div>
+    <div id="savedListWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
 
-    <div style=3D"text-align:center;margin-top:8px;">
-      <button class=3D"btn xs danger" type=3D"button" id=3D"btnClearCustUni=
-ts">Clear All Units for This Customer</button>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn xs danger" type="button" id="btnClearCustUnits">Clear All Units for This Customer</button>
     </div>
   </div>
 </main>
 
 <!-- New Customer Modal -->
-<div class=3D"modal-bg" id=3D"modalCustomer">
-  <div class=3D"modal">
-    <div class=3D"modal-head">
+<div class="modal-bg" id="modalCustomer">
+  <div class="modal">
+    <div class="modal-head">
       <h3>Add New Customer / Site</h3>
-      <button class=3D"btn xs">=C3=97</button>
+      <button class="btn xs" onclick="closeModal('modalCustomer')">&times;</button>
     </div>
-    <div class=3D"modal-body">
-      <div class=3D"fld">
-        <label>Customer &amp; Site Name <span class=3D"req">*</span></label=
->
-        <input class=3D"input" id=3D"mcName" type=3D"text" placeholder=3D"e=
-.g., Blessing Hospital =E2=80=94 East Wing">
+    <div class="modal-body">
+      <div class="fld">
+        <label>Customer &amp; Site Name <span class="req">*</span></label>
+        <input class="input" id="mcName" type="text" placeholder="e.g., Blessing Hospital — East Wing" />
       </div>
-      <div class=3D"fld">
+      <div class="fld">
         <label>Address (optional)</label>
-        <input class=3D"input" id=3D"mcAddr" type=3D"text" placeholder=3D"S=
-treet, City">
+        <input class="input" id="mcAddr" type="text" placeholder="Street, City" />
       </div>
-      <div class=3D"fld">
+      <div class="fld">
         <label>Starting Areas / Roof Levels (one per line)</label>
-        <textarea class=3D"input" id=3D"mcAreas" placeholder=3D"Main Roof
-South Wing
-Interior / Mechanical"></textarea>
-        <div class=3D"hint">Leave blank to start with "Main Roof" and "Inte=
-rior / Other".</div>
+        <textarea class="input" id="mcAreas" placeholder="Main Roof&#10;South Wing&#10;Interior / Mechanical"></textarea>
+        <div class="hint">Leave blank to start with "Main Roof" and "Interior / Other".</div>
       </div>
     </div>
-    <div class=3D"modal-foot">
-      <button class=3D"btn sm">Cancel</button>
-      <button class=3D"btn sm primary" id=3D"btnSaveCustomer">Add Customer<=
-/button>
+    <div class="modal-foot">
+      <button class="btn sm" onclick="closeModal('modalCustomer')">Cancel</button>
+      <button class="btn sm primary" id="btnSaveCustomer">Add Customer</button>
     </div>
   </div>
 </div>
 
 <!-- New Area Modal -->
-<div class=3D"modal-bg" id=3D"modalArea">
-  <div class=3D"modal">
-    <div class=3D"modal-head">
+<div class="modal-bg" id="modalArea">
+  <div class="modal">
+    <div class="modal-head">
       <h3>Add Area / Roof Level</h3>
-      <button class=3D"btn xs">=C3=97</button>
+      <button class="btn xs" onclick="closeModal('modalArea')">&times;</button>
     </div>
-    <div class=3D"modal-body">
-      <div class=3D"fld">
-        <label>Area / Level Name <span class=3D"req">*</span></label>
-        <input class=3D"input" id=3D"maName" type=3D"text" placeholder=3D"e=
-.g., Interior / Office">
+    <div class="modal-body">
+      <div class="fld">
+        <label>Area / Level Name <span class="req">*</span></label>
+        <input class="input" id="maName" type="text" placeholder="e.g., Interior / Office" />
       </div>
-      <div class=3D"fld">
+      <div class="fld">
         <label>Subtitle / Note (optional)</label>
-        <input class=3D"input" id=3D"maZone" type=3D"text" placeholder=3D"e=
-.g., 1st Floor Mechanical">
+        <input class="input" id="maZone" type="text" placeholder="e.g., 1st Floor Mechanical" />
       </div>
     </div>
-    <div class=3D"modal-foot">
-      <button class=3D"btn sm">Cancel</button>
-      <button class=3D"btn sm primary" id=3D"btnSaveArea">Add Area</button>
+    <div class="modal-foot">
+      <button class="btn sm" onclick="closeModal('modalArea')">Cancel</button>
+      <button class="btn sm primary" id="btnSaveArea">Add Area</button>
     </div>
   </div>
 </div>
 
 <!-- Lightbox -->
-<div class=3D"lightbox" id=3D"lightbox">
-  <img id=3D"lbImg" alt=3D"Photo preview">
-  <div class=3D"lightbox-cap" id=3D"lbCap"></div>
-  <button class=3D"btn sm" style=3D"margin-top:12px;">Close</button>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lbImg" alt="Photo preview" />
+  <div class="lightbox-cap" id="lbCap"></div>
+  <button class="btn sm" style="margin-top:12px;">Close</button>
 </div>
 
-<div id=3D"toast"></div>
+<div id="toast"></div>
 
 <!-- Hidden File Inputs -->
-<input type=3D"file" id=3D"fileSlot" accept=3D"image/*" class=3D"hidden">
-<input type=3D"file" id=3D"fileExtra" accept=3D"image/*" multiple=3D"" clas=
-s=3D"hidden">
-<datalist id=3D"refrigList">
-  <option value=3D"R-410A"></option><option value=3D"R-22"></option><option=
- value=3D"R-454B"></option>
-  <option value=3D"R-32"></option><option value=3D"R-407C"></option><option=
- value=3D"R-134a"></option>
-  <option value=3D"R-404A"></option><option value=3D"R-448A"></option><opti=
-on value=3D"N/A"></option>
+<input type="file" id="fileSlot" accept="image/*" class="hidden" />
+<input type="file" id="fileExtra" accept="image/*" multiple class="hidden" />
+<datalist id="refrigList">
+  <option value="R-410A"></option><option value="R-22"></option><option value="R-454B"></option>
+  <option value="R-32"></option><option value="R-407C"></option><option value="R-134a"></option>
+  <option value="R-404A"></option><option value="R-448A"></option><option value="N/A"></option>
 </datalist>
 
-
-
-
-</body></html>
-------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt----
-Content-Type: text/css
-Content-Transfer-Encoding: quoted-printable
-Content-Location: cid:css-0a669df3-b090-4997-99ee-6e7401d74561@mhtml.blink
-
-@charset "utf-8";
-
-:root { --bg: #eef2f6; --card: #ffffff; --card-2: #f8fafc; --border: #cbd5e=
-1; --border-light: #e2e8f0; --text: #0f172a; --muted: #475569; --subtle: #6=
-4748b; --header: #0f172a; --primary: #2563eb; --primary-hover: #1d4ed8; --p=
-rimary-soft: #eff6ff; --primary-border: #93c5fd; --success: #16a34a; --succ=
-ess-soft: #f0fdf4; --amber: #b45309; --amber-soft: #fffbeb; --amber-border:=
- #fcd34d; --danger: #dc2626; --danger-soft: #fef2f2; --radius: 12px; --shad=
-ow: 0 2px 10px rgba(15, 23, 42, 0.06); }
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-html, body { margin: 0px; padding: 0px; background: var(--bg); color: var(-=
--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,=
- Inter, Arial, sans-serif; font-size: 15px; line-height: 1.4; }
-
-button, input, select, textarea { font-family: inherit; font-size: 16px; co=
-lor: inherit; }
-
-button { cursor: pointer; }
-
-.hidden { display: none !important; }
-
-#previewBanner { background: rgb(254, 243, 199); color: rgb(120, 53, 15); b=
-order-bottom: 2px solid rgb(245, 158, 11); padding: 10px 14px; font-size: 1=
-3px; display: flex; align-items: flex-start; gap: 10px; }
-
-#previewBanner button { background: none; border-width: medium; border-styl=
-e: none; border-color: currentcolor; border-image: none; font-size: 18px; f=
-ont-weight: 700; color: rgb(146, 64, 14); padding: 0px 4px; margin-left: au=
-to; }
-
-.topbar { position: sticky; top: 0px; z-index: 50; background: var(--header=
-); color: rgb(255, 255, 255); padding: 10px 14px; box-shadow: rgba(0, 0, 0,=
- 0.2) 0px 2px 12px; }
-
-.topbar-inner { max-width: 720px; margin: 0px auto; display: flex; flex-dir=
-ection: column; gap: 10px; }
-
-.brand-row { display: flex; align-items: center; justify-content: space-bet=
-ween; gap: 8px; }
-
-.brand { display: flex; align-items: center; gap: 9px; }
-
-.brand-badge { width: 32px; height: 32px; border-radius: 8px; background: l=
-inear-gradient(135deg, rgb(37, 99, 235), rgb(14, 165, 233)); display: flex;=
- align-items: center; justify-content: center; font-weight: 900; font-size:=
- 16px; }
-
-.brand h1 { margin: 0px; font-size: 16px; font-weight: 800; line-height: 1.=
-15; }
-
-.brand small { display: block; font-size: 11.5px; color: rgb(148, 163, 184)=
-; font-weight: 500; }
-
-.save-pill { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-=
-radius: 99px; background: rgba(34, 197, 94, 0.16); color: rgb(134, 239, 172=
-); display: inline-flex; align-items: center; gap: 5px; }
-
-.save-pill::before { content: ""; width: 7px; height: 7px; border-radius: 5=
-0%; background: rgb(34, 197, 94); }
-
-.save-pill.saving { background: rgba(245, 158, 11, 0.2); color: rgb(253, 23=
-0, 138); }
-
-.save-pill.saving::before { background: rgb(245, 158, 11); }
-
-.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background=
-: rgb(30, 41, 59); padding: 4px; border-radius: 10px; }
-
-.tab-btn { border-width: medium; border-style: none; border-color: currentc=
-olor; border-image: none; background: transparent; color: rgb(203, 213, 225=
-); padding: 9px 10px; border-radius: 7px; font-size: 14px; font-weight: 700=
-; display: flex; align-items: center; justify-content: center; gap: 6px; }
-
-.tab-btn.active { background: var(--primary); color: rgb(255, 255, 255); bo=
-x-shadow: rgba(37, 99, 235, 0.4) 0px 2px 6px; }
-
-.tab-count { background: rgba(255, 255, 255, 0.2); padding: 1px 7px; border=
--radius: 99px; font-size: 12px; }
-
-.container { max-width: 720px; margin: 0px auto; padding: 12px 12px 48px; d=
-isplay: flex; flex-direction: column; gap: 12px; }
-
-.card { background: var(--card); border: 1px solid var(--border-light); bor=
-der-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-
-.card.amber { border-color: var(--amber-border); }
-
-.card.amber .card-head { background: var(--amber-soft); color: var(--amber)=
-; border-bottom-color: var(--amber-border); }
-
-.card.blue { border-color: var(--primary-border); }
-
-.card.blue .card-head { background: var(--primary-soft); color: rgb(30, 64,=
- 175); border-bottom-color: var(--primary-border); }
-
-.card.editing { border: 2px solid var(--primary); }
-
-.card-head { background: var(--card-2); border-bottom: 1px solid var(--bord=
-er-light); padding: 10px 14px; font-size: 12.5px; font-weight: 800; text-tr=
-ansform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: f=
-lex; align-items: center; justify-content: space-between; gap: 8px; }
-
-.card-body { padding: 14px; display: flex; flex-direction: column; gap: 12p=
-x; }
-
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-@media (max-width: 520px) {
-  .grid-2.stack-sm { grid-template-columns: 1fr; }
-}
-
-.fld { display: flex; flex-direction: column; gap: 5px; min-width: 0px; }
-
-.fld label { font-size: 12.5px; font-weight: 700; color: var(--muted); disp=
-lay: flex; align-items: center; justify-content: space-between; gap: 6px; }
-
-.req { color: var(--danger); font-weight: 900; }
-
-.hint { font-size: 12px; color: var(--subtle); margin-top: -2px; }
-
-.input, select.input, textarea.input { width: 100%; min-height: 44px; paddi=
-ng: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px; backg=
-round: rgb(255, 255, 255); font-size: 16px; outline: none; transition: bord=
-er-color 0.12s; }
-
-.input:focus { border-color: var(--primary); box-shadow: rgba(37, 99, 235, =
-0.14) 0px 0px 0px 3px; }
-
-textarea.input { min-height: 78px; resize: vertical; }
-
-.row-inline { display: flex; gap: 6px; align-items: stretch; }
-
-.row-inline .input { flex: 1 1 0%; min-width: 0px; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; =
-gap: 7px; min-height: 44px; padding: 10px 14px; border-radius: 9px; border:=
- 1.5px solid var(--border); background: rgb(255, 255, 255); color: var(--te=
-xt); font-size: 14.5px; font-weight: 700; transition: 0.12s; }
-
-.btn:active { transform: scale(0.985); }
-
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-.btn.sm { min-height: 36px; padding: 6px 11px; font-size: 13px; border-radi=
-us: 7px; }
-
-.btn.xs { min-height: 30px; padding: 4px 9px; font-size: 12px; border-radiu=
-s: 6px; }
-
-.btn.primary { background: var(--primary); border-color: var(--primary); co=
-lor: rgb(255, 255, 255); }
-
-.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
-
-.btn.success { background: var(--success); border-color: var(--success); co=
-lor: rgb(255, 255, 255); }
-
-.btn.danger { background: rgb(255, 255, 255); border-color: rgb(252, 165, 1=
-65); color: var(--danger); }
-
-.btn.danger:hover:not(:disabled) { background: var(--danger-soft); }
-
-.btn.soft { background: var(--primary-soft); border-color: var(--primary-bo=
-rder); color: rgb(29, 78, 216); }
-
-.btn.full { width: 100%; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.chip { min-height: 34px; padding: 6px 11px; border-radius: 99px; border: 1=
-.5px solid var(--border); background: var(--card-2); color: var(--text); fo=
-nt-size: 13px; font-weight: 700; }
-
-.chip.active { background: var(--primary); border-color: var(--primary); co=
-lor: rgb(255, 255, 255); }
-
-.chip.big { min-height: 44px; border-radius: 9px; padding: 9px 12px; font-s=
-ize: 14px; flex: 1 1 auto; text-align: center; }
-
-.pill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px=
-; }
-
-@media (min-width: 560px) {
-  .pill-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-}
-
-.pill-opt { min-height: 46px; padding: 8px 10px; border-radius: 9px; border=
-: 1.5px solid var(--border); background: rgb(255, 255, 255); color: var(--t=
-ext); font-size: 13.5px; font-weight: 700; text-align: center; display: fle=
-x; align-items: center; justify-content: center; }
-
-.pill-opt.active { background: var(--primary); border-color: var(--primary)=
-; color: rgb(255, 255, 255); box-shadow: rgba(37, 99, 235, 0.3) 0px 2px 6px=
-; }
-
-.pill-opt.amber.active { background: rgb(217, 119, 6); border-color: rgb(21=
-7, 119, 6); color: rgb(255, 255, 255); }
-
-.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-.photo-box { border: 2px dashed var(--border); border-radius: 10px; backgro=
-und: var(--card-2); padding: 8px; display: flex; flex-direction: column; ga=
-p: 7px; }
-
-.photo-box.filled { border-style: solid; border-color: rgb(134, 239, 172); =
-background: var(--success-soft); }
-
-.photo-label { font-size: 12px; font-weight: 800; display: flex; justify-co=
-ntent: space-between; align-items: center; }
-
-.photo-label .ok { color: var(--success); font-size: 11px; }
-
-.photo-drop { min-height: 128px; background: rgb(255, 255, 255); border-rad=
-ius: 7px; border: 1px solid var(--border-light); display: flex; flex-direct=
-ion: column; align-items: center; justify-content: center; text-align: cent=
-er; padding: 12px; gap: 5px; cursor: pointer; }
-
-.photo-drop .ico { font-size: 28px; }
-
-.photo-drop strong { font-size: 13px; color: var(--primary); }
-
-.photo-drop span { font-size: 11.5px; color: var(--subtle); }
-
-.photo-box img { width: 100%; height: 140px; object-fit: cover; border-radi=
-us: 7px; cursor: zoom-in; border: 1px solid var(--border-light); background=
-: rgb(226, 232, 240); }
-
-.photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
-.extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-.extra-item { border: 1px solid var(--border-light); border-radius: 8px; pa=
-dding: 7px; background: rgb(255, 255, 255); display: flex; flex-direction: =
-column; gap: 6px; }
-
-.extra-item img { width: 100%; height: 95px; object-fit: cover; border-radi=
-us: 5px; cursor: zoom-in; }
-
-.ckt-box { background: var(--card-2); border: 1px solid var(--border-light)=
-; border-radius: 9px; padding: 10px; display: flex; flex-direction: column;=
- gap: 8px; }
-
-.ckt-head { display: flex; align-items: center; justify-content: space-betw=
-een; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-
-.badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radi=
-us: 99px; }
-
-.badge.auto { background: rgb(220, 252, 231); color: rgb(22, 101, 52); }
-
-.badge.manual { background: rgb(254, 243, 199); color: rgb(146, 64, 14); }
-
-.edit-banner { background: rgb(29, 78, 216); color: rgb(255, 255, 255); pad=
-ding: 10px 14px; border-radius: 10px; display: flex; align-items: center; j=
-ustify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 70=
-0; }
-
-.unit-item { background: rgb(255, 255, 255); border: 1px solid var(--border=
--light); border-radius: 10px; padding: 12px; display: flex; flex-direction:=
- column; gap: 7px; box-shadow: var(--shadow); }
-
-.unit-item-top { display: flex; align-items: flex-start; justify-content: s=
-pace-between; gap: 8px; }
-
-.unit-title { font-size: 16px; font-weight: 800; display: flex; align-items=
-: center; gap: 7px; flex-wrap: wrap; }
-
-.type-tag { font-size: 11px; font-weight: 800; color: rgb(255, 255, 255); p=
-adding: 2px 7px; border-radius: 5px; }
-
-.unit-sub { font-size: 13px; color: var(--muted); }
-
-.status-row { display: flex; flex-wrap: wrap; gap: 5px; }
-
-.st-pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-ra=
-dius: 6px; background: var(--bg); color: var(--muted); }
-
-.st-pill.ok { background: rgb(220, 252, 231); color: rgb(22, 101, 52); }
-
-.st-pill.warn { background: rgb(254, 243, 199); color: rgb(146, 64, 14); }
-
-.st-pill.blue { background: rgb(219, 234, 254); color: rgb(30, 64, 175); }
-
-.unit-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6p=
-x; margin-top: 2px; }
-
-.export-box { background: linear-gradient(135deg, rgb(15, 23, 42), rgb(30, =
-58, 138)); color: rgb(255, 255, 255); border-radius: var(--radius); padding=
-: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(=
-15, 23, 42, 0.18) 0px 6px 20px; }
-
-.export-box h3 { margin: 0px; font-size: 16px; }
-
-.export-box p { margin: 0px; font-size: 13px; color: rgb(203, 213, 225); li=
-ne-height: 1.4; }
-
-.export-stats { font-size: 12.5px; font-weight: 700; color: rgb(147, 197, 2=
-53); }
-
-.modal-bg { position: fixed; inset: 0px; background: rgba(15, 23, 42, 0.6);=
- display: none; align-items: center; justify-content: center; padding: 16px=
-; z-index: 200; }
-
-.modal-bg.open { display: flex; }
-
-.modal { background: rgb(255, 255, 255); border-radius: 12px; width: 100%; =
-max-width: 420px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.28) 0px 12p=
-x 36px; }
-
-.modal-head { padding: 12px 16px; background: var(--card-2); border-bottom:=
- 1px solid var(--border-light); display: flex; justify-content: space-betwe=
-en; align-items: center; }
-
-.modal-head h3 { margin: 0px; font-size: 15.5px; }
-
-.modal-body { padding: 14px 16px; display: flex; flex-direction: column; ga=
-p: 12px; }
-
-.modal-foot { padding: 10px 16px; background: var(--card-2); border-top: 1p=
-x solid var(--border-light); display: flex; justify-content: flex-end; gap:=
- 8px; }
-
-.lightbox { position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.92); d=
-isplay: none; align-items: center; justify-content: center; flex-direction:=
- column; padding: 16px; z-index: 300; }
-
-.lightbox.open { display: flex; }
-
-.lightbox img { max-width: 96vw; max-height: 80vh; border-radius: 6px; }
-
-.lightbox-cap { color: rgb(255, 255, 255); font-size: 14px; font-weight: 70=
-0; margin-top: 10px; text-align: center; }
-
-#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-5=
-0%) translateY(24px); background: rgb(15, 23, 42); color: rgb(255, 255, 255=
-); padding: 10px 18px; border-radius: 99px; font-size: 13.5px; font-weight:=
- 700; box-shadow: rgba(0, 0, 0, 0.3) 0px 8px 24px; opacity: 0; pointer-even=
-ts: none; transition: 0.2s; z-index: 400; max-width: 90vw; text-align: cent=
-er; }
-
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0px); }
-
-.save-stack { display: flex; flex-direction: column; gap: 8px; }
-
-.group-hdr { font-size: 12px; font-weight: 800; text-transform: uppercase; =
-letter-spacing: 0.04em; color: var(--muted); padding: 6px 4px 2px; display:=
- flex; align-items: center; gap: 6px; }
-
-.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block=
-; }
-
-.color-dot-bar { display: inline-flex; align-items: center; gap: 6px; font-=
-size: 12px; font-weight: 700; }
-
-.knap-note { background: rgb(248, 250, 252); border: 1px dashed rgb(148, 16=
-3, 184); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var=
-(--muted); line-height: 1.4; }
-------MultipartBoundary--KQFD9PdphZ7xATVKbnDPtbNHlbup0VX7QZQX2qnjnt------
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== CONSTANTS ==================== */
+  const DB_NAME = 'hvac_field_collector_db_v1';
+  const DB_STORE = 'kv';
+  const LS_KEY = 'hvac_field_collector_state_v1';
+  const MAX_CIRCUITS = 20;
+
+  const EQUIP_TYPES = [
+    { id: 'RTU',  label: 'RTU (Rooftop)',           short: 'RTU',  color: '#2563eb' },
+    { id: 'MS',   label: 'Mini-Split / Split',      short: 'MS',   color: '#0891b2' },
+    { id: 'WIN',  label: 'Window AC',               short: 'WIN',  color: '#06b6d4' },
+    { id: 'PTAC', label: 'PTAC Unit',               short: 'PTAC', color: '#0284c7' },
+    { id: 'AHU',  label: 'AHU / Air Handler',       short: 'AHU',  color: '#4f46e5' },
+    { id: 'MAU',  label: 'MAU / Make-Up Air',       short: 'MAU',  color: '#7c3aed' },
+    { id: 'WSHP', label: 'Water-Source Heat Pump',  short: 'WSHP', color: '#0d9488' },
+    { id: 'COND', label: 'Condenser',               short: 'COND', color: '#059669' },
+    { id: 'UH',   label: 'Unit Heater',             short: 'UH',   color: '#d97706' },
+    { id: 'TH',   label: 'Tube Heater',             short: 'TH',   color: '#ea580c' },
+    { id: 'EF',   label: 'Exhaust Fan',             short: 'EF',   color: '#65a30d' },
+    { id: 'BLR',  label: 'Boiler',                  short: 'BLR',  color: '#dc2626' },
+    { id: 'CHL',  label: 'Chiller',                 short: 'CHL',  color: '#1d4ed8' },
+    { id: 'FTU',  label: 'FTU / VAV Box',           short: 'FTU',  color: '#9333ea' },
+    { id: 'OTH',  label: 'Other',                   short: 'OTH',  color: '#64748b' }
+  ];
+
+  const COMPONENTS = [
+    { id: 'SINGLE', label: 'Single / Packaged Unit' },
+    { id: 'ODU',    label: 'ODU (Outdoor Unit)' },
+    { id: 'IDU',    label: 'IDU (Indoor Unit)' },
+    { id: 'IDU-1',  label: 'IDU-1 (Indoor #1)' },
+    { id: 'IDU-2',  label: 'IDU-2 (Indoor #2)' },
+    { id: 'IDU-3',  label: 'IDU-3 (Indoor #3)' },
+    { id: 'IDU-4',  label: 'IDU-4 (Indoor #4)' },
+    { id: 'OTHER',  label: 'Other Component' }
+  ];
+
+  const VOLT_CHIPS = ['120V', '208/230V 1Ph', '208/230V 3Ph', '460V 3Ph', '480V 3Ph'];
+  const REFRIG_CHIPS = ['R-410A', 'R-22', 'R-454B', 'R-32', 'R-407C', 'R-134a', 'N/A'];
+  const CONTROLS = ['BAS', 'Thermostat', 'BAS + Thermostat', 'Standalone / Other'];
+  const LOCATIONS = ['On Ground', 'On Roof', 'On Wall', 'Hanging Unit', 'In Maintenance Closet', 'In Basement'];
+  const ACCESS = ['Walk Up To', 'Stationary Ladder', 'Extension Ladder', 'Step Ladder'];
+  const LADDERS = ['4 ft', '6 ft', '8 ft', '10 ft', '12 ft', '14 ft', '16 ft'];
+
+  const DEFAULT_CUSTOMERS = [
+    {
+      id: 'cust-knapheide-1848',
+      name: 'Knapheide — 1848 Westphalia',
+      address: '1848 Westphalia Strasse, Quincy, IL',
+      editorPreset: 'knapheide-v1',
+      areas: [
+        { id: 'area-01', num: '01', name: 'Level 1 — Lowest Roof',    zone: 'Lowest Level (Green)',         color: '#16a34a', builtIn: true },
+        { id: 'area-02', num: '02', name: 'Level 2 — Lower-Mid Roof', zone: 'Next Lowest Level (Blue)',     color: '#2563eb', builtIn: true },
+        { id: 'area-03', num: '03', name: 'Level 3 — Main Roof',      zone: 'Main Roof Level',              color: '#d97706', builtIn: true },
+        { id: 'area-04', num: '04', name: 'Level 4 — High Roof',      zone: 'Above Main Roof Line (Red)',   color: '#dc2626', builtIn: true },
+        { id: 'area-05', num: '05', name: 'Interior / Mechanical',    zone: 'Indoor / Ground Equipment',    color: '#7c3aed', builtIn: false }
+      ]
+    },
+    {
+      id: 'cust-adm-quincy',
+      name: 'ADM — Quincy',
+      address: 'Quincy, IL',
+      editorPreset: 'adm-v8',
+      areas: [
+        { id: 'adm-a-01', num: '01', name: 'General / Specify in Landmark', zone: 'ADM Plant', color: '#2563eb', builtIn: false }
+      ]
+    },
+    {
+      id: 'cust-farm-home',
+      name: 'Farm & Home Supply',
+      address: '',
+      editorPreset: 'generic',
+      areas: [
+        { id: 'fh-a-01', num: '01', name: 'Main Roof', zone: 'Rooftop', color: '#2563eb', builtIn: false },
+        { id: 'fh-a-02', num: '02', name: 'Interior / Other', zone: 'Indoor', color: '#7c3aed', builtIn: false }
+      ]
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uid = (p = 'id') => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const slug = s => String(s || 'site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'site';
+  const deepClone = o => JSON.parse(JSON.stringify(o));
+  const typeObj = id => EQUIP_TYPES.find(t => t.id === id) || EQUIP_TYPES[EQUIP_TYPES.length - 1];
+
+  function closeModal(id) { $(id).classList.remove('open'); }
+  window.closeModal = closeModal;
+
+  let toastTimer = null;
+  function toast(msg, ms = 2500) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+
+  /* ==================== PREVIEW CHECK ==================== */
+  (function checkPreview() {
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (_) { inFrame = true; }
+    const h = (location.hostname || '').toLowerCase();
+    if (inFrame || /drive\.google\.com|googleusercontent\.com|docs\.google\.com/.test(h)) {
+      $('previewBanner').classList.remove('hidden');
+    }
+    $('btnClosePreview').onclick = () => $('previewBanner').classList.add('hidden');
+  })();
+
+  /* ==================== INDEXEDDB ==================== */
+  const idb = {
+    db: null,
+    open() {
+      return new Promise((res, rej) => {
+        if (this.db) return res(this.db);
+        if (typeof indexedDB === 'undefined') return rej(new Error('No IDB'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE);
+        };
+        req.onsuccess = () => { this.db = req.result; res(this.db); };
+        req.onerror = () => rej(req.error);
+      });
+    },
+    get(k) {
+      return new Promise((res, rej) => {
+        const r = this.db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).get(k);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    },
+    set(k, v) {
+      return new Promise((res, rej) => {
+        const tx = this.db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(v, k);
+        tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+      });
+    }
+  };
+
+  /* ==================== STATE ==================== */
+  let data = {
+    customers: deepClone(DEFAULT_CUSTOMERS),
+    selectedCustomerId: DEFAULT_CUSTOMERS[0].id,
+    selectedAreaId: 'area-03',
+    techName: '',
+    units: []
+  };
+  let photos = {}; // photoId -> { dataUrl }
+  let draft = makeEmptyDraft();
+  let editingUnitId = null;
+  let pendingRole = null;
+  let saveTimer = null;
+
+  function makeEmptyDraft() {
+    return {
+      tag: '',
+      systemId: '',
+      component: 'SINGLE',
+      type: 'RTU',
+      landmark: '',
+      make: '',
+      model: '',
+      serial: '',
+      voltage: '',
+      controlType: '',
+      refrigerantType: '',
+      circuits: '',
+      circuitCharges: [],
+      totalCharge: '',
+      totalChargeManual: false,
+      filters: '',
+      belts: '',
+      location: 'On Roof',
+      access: '',
+      ladderHeight: '',
+      notes: '',
+      photos: { extra: [] } // holds temp dataUrls until saved
+    };
+  }
+
+  function getCustomer(id = data.selectedCustomerId) {
+    return data.customers.find(c => c.id === id) || data.customers[0];
+  }
+  function getArea(cust, areaId) {
+    if (!cust) return null;
+    return cust.areas.find(a => a.id === areaId) || cust.areas[0] || null;
+  }
+  function unitsForCustomer(custId = data.selectedCustomerId) {
+    return data.units.filter(u => u.customerId === custId);
+  }
+
+  function setSaveUI(saving) {
+    const p = $('savePill');
+    p.classList.toggle('saving', saving);
+    p.textContent = saving ? 'Saving...' : 'Saved';
+  }
+
+  function scheduleSave(withPhotos = false) {
+    setSaveUI(true);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (_) {}
+      try {
+        await idb.open();
+        await idb.set('data', data);
+        if (withPhotos) await idb.set('photos', photos);
+      } catch (e) { console.warn('IDB save err:', e); }
+      setSaveUI(false);
+    }, 220);
+  }
+
+  async function loadAll() {
+    try {
+      await idb.open();
+      const sd = await idb.get('data');
+      const sp = await idb.get('photos');
+      if (sd && Array.isArray(sd.customers) && sd.customers.length) data = sd;
+      else {
+        let ls = null;
+        try { ls = localStorage.getItem(LS_KEY); } catch (_) {}
+        if (ls) data = JSON.parse(ls);
+      }
+      if (sp && typeof sp === 'object') photos = sp;
+    } catch (_) {
+      let ls = null;
+      try { ls = localStorage.getItem(LS_KEY); } catch (__) {}
+      if (ls) { try { data = JSON.parse(ls); } catch (__) {} }
+    }
+    if (!getCustomer()) data.selectedCustomerId = data.customers[0].id;
+    const cust = getCustomer();
+    if (!cust.areas.some(a => a.id === data.selectedAreaId)) {
+      data.selectedAreaId = cust.areas[0] ? cust.areas[0].id : '';
+    }
+    $('inpTech').value = data.techName || '';
+    renderJobBar();
+    renderForm();
+    renderSavedList();
+  }
+
+  /* ==================== CIRCUIT MATH ==================== */
+  function parseCktN(v) {
+    const m = /^(\d+)/.exec(String(v == null ? '' : v).trim());
+    if (!m) return 0;
+    const n = parseInt(m[1], 10);
+    return (n >= 1 && n <= MAX_CIRCUITS) ? n : 0;
+  }
+  function parseCharge(str) {
+    const s = String(str == null ? '' : str).trim();
+    if (!s) return null;
+    const m1 = /^(\d+(?:\.\d+)?)\s*(?:lbs?\.?|#)\s+(\d+(?:\.\d+)?)\s*oz\.?$/i.exec(s);
+    if (m1) return { oz: parseFloat(m1[1]) * 16 + parseFloat(m1[2]), kind: 'lboz' };
+    const m2 = /^(\d+(?:\.\d+)?)\s*([a-zA-Z.#]*)$/.exec(s);
+    if (!m2) return null;
+    const val = parseFloat(m2[1]);
+    const u = (m2[2] || '').toLowerCase().replace(/\.$/, '');
+    if (u === 'lb' || u === 'lbs' || u === '#') return { oz: val * 16, kind: 'lb' };
+    if (u === 'oz') return { oz: val, kind: 'oz' };
+    if (u === 'kg') return { g: val * 1000, kind: 'kg' };
+    if (u === 'g' || u === 'gm' || u === 'grams') return { g: val, kind: 'g' };
+    if (u === '') return { num: val, kind: 'num' };
+    return null;
+  }
+  const fmtN = n => String(Math.round(n * 100) / 100);
+  function calcTotal(d) {
+    const n = parseCktN(d.circuits);
+    if (!n) return '';
+    const parsed = (d.circuitCharges || []).slice(0, n).map(parseCharge).filter(Boolean);
+    if (!parsed.length) return '';
+    const kinds = new Set(parsed.map(p => p.kind));
+    const hasImp = parsed.some(p => p.oz !== undefined);
+    const hasMet = parsed.some(p => p.g !== undefined);
+    if (hasImp && hasMet) return '';
+    if (hasImp) {
+      const oz = parsed.reduce((a, p) => a + (p.oz !== undefined ? p.oz : (p.num || 0) * 16), 0);
+      if (kinds.has('lboz')) {
+        const lb = Math.floor(oz / 16), rem = Math.round((oz - lb * 16) * 100) / 100;
+        if (rem === 0) return `${lb} lbs`;
+        if (lb === 0) return `${fmtN(rem)} oz`;
+        return `${lb} lbs ${fmtN(rem)} oz`;
+      }
+      if (kinds.size === 1 && kinds.has('oz') && oz < 32) return `${fmtN(oz)} oz`;
+      return `${fmtN(oz / 16)} lbs`;
+    }
+    if (hasMet) {
+      const g = parsed.reduce((a, p) => a + (p.g !== undefined ? p.g : (p.num || 0) * 1000), 0);
+      if (kinds.size === 1 && kinds.has('g') && g < 1000) return `${fmtN(g)} g`;
+      return `${fmtN(g / 1000)} kg`;
+    }
+    return fmtN(parsed.reduce((a, p) => a + (p.num || 0), 0));
+  }
+  function cktSummary(u) {
+    const n = parseCktN(u.circuits);
+    if (!n) return '';
+    return (u.circuitCharges || []).slice(0, n)
+      .map((v, i) => String(v || '').trim() ? `C${i+1}: ${String(v).trim()}` : null)
+      .filter(Boolean).join(' · ');
+  }
+
+  /* ==================== IMAGE COMPRESSION ==================== */
+  function compressPhoto(file, maxDim = 1400, quality = 0.80) {
+    return new Promise((res, rej) => {
+      const reader = new FileReader();
+      reader.onerror = rej;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = rej;
+        img.onload = () => {
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const r = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          res(cv.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ==================== STATIC POPULATE ==================== */
+  $('fType').innerHTML = EQUIP_TYPES.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join('');
+  $('fComponent').innerHTML = COMPONENTS.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join('');
+
+  $('chipsVoltage').innerHTML = VOLT_CHIPS.map(v => `<button class="chip" type="button" data-volt="${esc(v)}">${esc(v)}</button>`).join('');
+  $('chipsRefrig').innerHTML = REFRIG_CHIPS.map(v => `<button class="chip" type="button" data-ref="${esc(v)}">${esc(v)}</button>`).join('');
+  $('pillsControl').innerHTML = CONTROLS.map(v => `<button class="pill-opt" type="button" data-ctrl="${esc(v)}">${esc(v)}</button>`).join('');
+  $('pillsLocation').innerHTML = LOCATIONS.map(v => `<button class="pill-opt" type="button" data-loc="${esc(v)}">${esc(v)}</button>`).join('');
+  $('pillsAccess').innerHTML = ACCESS.map(v => `<button class="pill-opt amber" type="button" data-acc="${esc(v)}">${esc(v)}</button>`).join('');
+  $('chipsLadder').innerHTML = LADDERS.map(v => `<button class="chip" type="button" data-lad="${esc(v)}">${esc(v)}</button>`).join('');
+
+  /* ==================== RENDERING ==================== */
+  function renderJobBar() {
+    const cSel = $('selCustomer');
+    cSel.innerHTML = data.customers.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    cSel.value = data.selectedCustomerId;
+
+    const cust = getCustomer();
+    const aSel = $('selArea');
+    aSel.innerHTML = cust.areas.map(a => `<option value="${esc(a.id)}">${esc(a.num)} · ${esc(a.name)}</option>`).join('');
+    aSel.value = data.selectedAreaId;
+
+    const cnt = unitsForCustomer(cust.id).length;
+    $('tabCount').textContent = cnt;
+    $('jobSummary').textContent = `${cnt} unit${cnt === 1 ? '' : 's'} logged`;
+    $('knapHint').classList.toggle('hidden', cust.id !== 'cust-knapheide-1848');
+  }
+
+  function renderForm() {
+    const isEdit = !!editingUnitId;
+    $('editBanner').classList.toggle('hidden', !isEdit);
+    if (isEdit) $('editBannerText').textContent = `✎ Editing: ${draft.tag || 'Unit'}`;
+    $('btnSaveNext').textContent = isEdit ? '✅ Update Saved Unit' : '✅ Save Unit & Next';
+
+    $('fTag').value = draft.tag || '';
+    $('fType').value = draft.type || 'RTU';
+    $('fComponent').value = draft.component || 'SINGLE';
+    $('fLandmark').value = draft.landmark || '';
+    $('fMake').value = draft.make || '';
+    $('fModel').value = draft.model || '';
+    $('fSerial').value = draft.serial || '';
+    $('fVoltage').value = draft.voltage || '';
+    $('fRefrig').value = draft.refrigerantType || '';
+    $('fCircuits').value = draft.circuits || '';
+    $('fTotalCharge').value = draft.totalCharge || '';
+    $('fFilters').value = draft.filters || '';
+    $('fBelts').value = draft.belts || '';
+    $('fLadderHeight').value = draft.ladderHeight || '';
+    $('fNotes').value = draft.notes || '';
+
+    document.querySelectorAll('[data-volt]').forEach(b => b.classList.toggle('active', b.dataset.volt === draft.voltage));
+    document.querySelectorAll('[data-ref]').forEach(b => b.classList.toggle('active', b.dataset.ref === draft.refrigerantType));
+    document.querySelectorAll('[data-ctrl]').forEach(b => b.classList.toggle('active', b.dataset.ctrl === draft.controlType));
+    document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === draft.location));
+    document.querySelectorAll('[data-acc]').forEach(b => b.classList.toggle('active', b.dataset.acc === draft.access));
+    document.querySelectorAll('[data-lad]').forEach(b => b.classList.toggle('active', b.dataset.lad === draft.ladderHeight));
+    $('ladderWrap').classList.toggle('hidden', draft.access !== 'Step Ladder');
+
+    renderCircuits();
+    renderTotalBadge();
+    renderPhotos();
+  }
+
+  function renderCircuits() {
+    const wrap = $('circuitWrap');
+    const n = parseCktN(draft.circuits);
+    if (!n) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
+    wrap.classList.remove('hidden');
+    while (draft.circuitCharges.length < n) draft.circuitCharges.push('');
+    draft.circuitCharges = draft.circuitCharges.slice(0, n);
+    wrap.innerHTML = `
+      <div class="ckt-box">
+        <div class="ckt-head">
+          <span>Charge per Circuit (${n})</span>
+          ${n >= 2 ? `<button class="btn xs" type="button" id="btnCopyCkt1">Copy Ckt 1 to all</button>` : ''}
+        </div>
+        <div class="grid-2">
+          ${Array.from({ length: n }, (_, i) => `
+            <div class="fld">
+              <label>Circuit ${i + 1}</label>
+              <input class="input" type="text" data-ckt="${i}" value="${esc(draft.circuitCharges[i] || '')}" placeholder="e.g., 5 lbs 10 oz" />
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    wrap.querySelectorAll('[data-ckt]').forEach(inp => {
+      const idx = parseInt(inp.dataset.ckt, 10);
+      inp.oninput = () => {
+        draft.circuitCharges[idx] = inp.value;
+        if (!draft.totalChargeManual) {
+          draft.totalCharge = calcTotal(draft);
+          $('fTotalCharge').value = draft.totalCharge;
+          renderTotalBadge();
+        }
+      };
+    });
+    if ($('btnCopyCkt1')) $('btnCopyCkt1').onclick = () => {
+      const v = draft.circuitCharges[0] || '';
+      for (let i = 1; i < n; i++) draft.circuitCharges[i] = v;
+      if (!draft.totalChargeManual) draft.totalCharge = calcTotal(draft);
+      $('fTotalCharge').value = draft.totalCharge;
+      renderCircuits(); renderTotalBadge();
+      toast('Copied Circuit 1 to all');
+    };
+  }
+
+  function renderTotalBadge() {
+    const el = $('totalBadge');
+    if (!draft.totalCharge) { el.innerHTML = ''; return; }
+    el.innerHTML = draft.totalChargeManual ? '<span class="badge manual">Manual</span>' : '<span class="badge auto">Auto</span>';
+  }
+
+  function renderPhotos() {
+    const buildSlot = (role, title, sub, dataUrl) => {
+      const box = role === 'dataTag' ? $('boxDataTag') : $('boxLocation');
+      box.classList.toggle('filled', !!dataUrl);
+      if (dataUrl) {
+        box.innerHTML = `
+          <div class="photo-label"><span>${title}</span><span class="ok">✓ Added</span></div>
+          <img src="${dataUrl}" data-zoom="${role}" alt="${esc(title)}" />
+          <div class="photo-btns">
+            <button class="btn xs" type="button" data-pick="${role}">Retake</button>
+            <button class="btn xs danger" type="button" data-rm="${role}">Remove</button>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="photo-label"><span>${title}</span></div>
+          <div class="photo-drop" data-pick="${role}">
+            <span class="ico">📷</span>
+            <strong>Tap for Photo</strong>
+            <span>${sub}</span>
+          </div>
+        `;
+      }
+    };
+    buildSlot('dataTag', 'Data Tag Photo', 'Close-up of nameplate', draft.photos.dataTag);
+    buildSlot('location', 'Location Photo', 'Step back to show unit', draft.photos.location);
+
+    const ex = draft.photos.extra || [];
+    const exWrap = $('extraPhotosWrap');
+    exWrap.classList.toggle('hidden', !ex.length);
+    $('extraPhotosGrid').innerHTML = ex.map((ep, i) => `
+      <div class="extra-item">
+        <img src="${ep.dataUrl}" data-zoom-ex="${i}" alt="Extra photo" />
+        <input class="input" type="text" style="min-height:34px;padding:4px 8px;font-size:13px;" data-ex-cap="${i}" value="${esc(ep.caption || '')}" placeholder="Caption..." />
+        <button class="btn xs danger" type="button" data-rm-ex="${i}">Remove</button>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('[data-pick]').forEach(el => {
+      el.onclick = () => { pendingRole = el.dataset.pick; $('fileSlot').click(); };
+    });
+    document.querySelectorAll('[data-rm]').forEach(el => {
+      el.onclick = () => { delete draft.photos[el.dataset.rm]; renderPhotos(); };
+    });
+    document.querySelectorAll('[data-zoom]').forEach(el => {
+      el.onclick = () => {
+        const r = el.dataset.zoom;
+        $('lbImg').src = draft.photos[r];
+        $('lbCap').textContent = (draft.tag || 'Unit') + ' — ' + (r === 'dataTag' ? 'Data Tag' : 'Location');
+        $('lightbox').classList.add('open');
+      };
+    });
+    document.querySelectorAll('[data-zoom-ex]').forEach(el => {
+      el.onclick = () => {
+        const ep = draft.photos.extra[parseInt(el.dataset.zoomEx, 10)];
+        $('lbImg').src = ep.dataUrl;
+        $('lbCap').textContent = ep.caption || 'Extra Photo';
+        $('lightbox').classList.add('open');
+      };
+    });
+    document.querySelectorAll('[data-ex-cap]').forEach(inp => {
+      inp.oninput = () => { draft.photos.extra[parseInt(inp.dataset.exCap, 10)].caption = inp.value; };
+    });
+    document.querySelectorAll('[data-rm-ex]').forEach(btn => {
+      btn.onclick = () => { draft.photos.extra.splice(parseInt(btn.dataset.rmEx, 10), 1); renderPhotos(); };
+    });
+  }
+
+  function renderSavedList() {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    $('exportTitle').textContent = `Send: ${cust.name}`;
+
+    let totalPhotos = 0, estBytes = 2000;
+    list.forEach(u => {
+      estBytes += 700;
+      if (u.photos.dataTag && photos[u.photos.dataTag]) { totalPhotos++; estBytes += photos[u.photos.dataTag].dataUrl.length; }
+      if (u.photos.location && photos[u.photos.location]) { totalPhotos++; estBytes += photos[u.photos.location].dataUrl.length; }
+      (u.photos.extra || []).forEach(e => { if (photos[e.id]) { totalPhotos++; estBytes += photos[e.id].dataUrl.length; } });
+    });
+    const mb = (estBytes / (1024 * 1024)).toFixed(1);
+    $('exportStats').textContent = `${list.length} unit${list.length === 1 ? '' : 's'} · ${totalPhotos} photo${totalPhotos === 1 ? '' : 's'} · ~${mb} MB package`;
+
+    const wrap = $('savedListWrap');
+    if (!list.length) {
+      wrap.innerHTML = `
+        <div class="card" style="padding:28px;text-align:center;color:var(--subtle);">
+          <div style="font-size:32px;margin-bottom:6px;">📋</div>
+          <strong>No units saved for ${esc(cust.name)} yet.</strong><br/>
+          Tap <strong>＋ Add Unit</strong> above to start collecting.
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    cust.areas.forEach(a => {
+      const aUnits = list.filter(u => u.areaId === a.id);
+      if (!aUnits.length) return;
+      html += `<div class="group-hdr"><span class="dot" style="background:${esc(a.color || '#2563eb')}"></span>${esc(a.num)} · ${esc(a.name)} (${aUnits.length})</div>`;
+      html += aUnits.map(u => {
+        const t = typeObj(u.type);
+        const hasDt = !!(u.photos.dataTag && photos[u.photos.dataTag]);
+        const hasLoc = !!(u.photos.location && photos[u.photos.location]);
+        const exC = (u.photos.extra || []).filter(e => photos[e.id]).length;
+        return `
+          <div class="unit-item">
+            <div class="unit-item-top">
+              <div class="unit-title">
+                <span>${esc(u.tag || '(No ID)')}</span>
+                <span class="type-tag" style="background:${t.color}">${esc(t.short)}</span>
+              </div>
+              <span style="font-size:11.5px;color:var(--subtle);">${esc(u.savedDate || '')}</span>
+            </div>
+            <div class="unit-sub">
+              ${esc([u.make, u.model].filter(Boolean).join(' ') || 'Make/model blank')}
+              ${u.serial ? ` · S/N: ${esc(u.serial)}` : ''}
+              ${u.landmark ? `<div style="color:#1e40af;font-weight:600;">📍 ${esc(u.landmark)}</div>` : ''}
+            </div>
+            <div class="status-row">
+              <span class="st-pill ${hasDt ? 'ok' : 'warn'}">${hasDt ? '✓ Data Tag' : '○ No Data Tag'}</span>
+              <span class="st-pill ${hasLoc ? 'ok' : 'warn'}">${hasLoc ? '✓ Location Pic' : '○ No Loc Pic'}</span>
+              ${exC ? `<span class="st-pill blue">+${exC} extra</span>` : ''}
+              ${u.access ? `<span class="st-pill">${esc(u.access)}${u.access === 'Step Ladder' && u.ladderHeight ? ' (' + esc(u.ladderHeight) + ')' : ''}</span>` : ''}
+              ${u.controlType ? `<span class="st-pill">${esc(u.controlType)}</span>` : ''}
+            </div>
+            <div class="unit-actions">
+              <button class="btn sm" type="button" data-edit="${esc(u.id)}">✎ Edit</button>
+              <button class="btn sm soft" type="button" data-copy="${esc(u.id)}">⧉ Copy Specs</button>
+              <button class="btn sm danger" type="button" data-del="${esc(u.id)}">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    });
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => loadUnitIntoForm(b.dataset.edit, false));
+    wrap.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => loadUnitIntoForm(b.dataset.copy, true));
+    wrap.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      const u = data.units.find(x => x.id === b.dataset.del);
+      if (!u || !confirm(`Delete "${u.tag}"?`)) return;
+      if (u.photos.dataTag) delete photos[u.photos.dataTag];
+      if (u.photos.location) delete photos[u.photos.location];
+      (u.photos.extra || []).forEach(e => delete photos[e.id]);
+      data.units = data.units.filter(x => x.id !== u.id);
+      if (editingUnitId === u.id) { editingUnitId = null; draft = makeEmptyDraft(); }
+      scheduleSave(true);
+      renderJobBar(); renderSavedList(); renderForm();
+      toast('Deleted unit');
+    });
+  }
+
+  function loadUnitIntoForm(unitId, asCopy) {
+    const u = data.units.find(x => x.id === unitId);
+    if (!u) return;
+    data.selectedCustomerId = u.customerId;
+    data.selectedAreaId = u.areaId;
+    if (asCopy) {
+      editingUnitId = null;
+      draft = makeEmptyDraft();
+      draft.type = u.type;
+      draft.make = u.make;
+      draft.model = u.model;
+      draft.voltage = u.voltage;
+      draft.controlType = u.controlType;
+      draft.refrigerantType = u.refrigerantType;
+      draft.circuits = u.circuits;
+      draft.circuitCharges = deepClone(u.circuitCharges || []);
+      draft.totalCharge = u.totalCharge;
+      draft.totalChargeManual = !!u.totalChargeManual;
+      draft.filters = u.filters;
+      draft.belts = u.belts;
+      draft.location = u.location;
+      draft.access = u.access;
+      draft.ladderHeight = u.ladderHeight;
+      toast('Specs copied — enter new Unit ID, Serial & photos');
+    } else {
+      editingUnitId = u.id;
+      draft = deepClone(u);
+      draft.photos = {
+        dataTag: (u.photos.dataTag && photos[u.photos.dataTag]) ? photos[u.photos.dataTag].dataUrl : undefined,
+        location: (u.photos.location && photos[u.photos.location]) ? photos[u.photos.location].dataUrl : undefined,
+        extra: (u.photos.extra || []).map(e => photos[e.id] ? { dataUrl: photos[e.id].dataUrl, caption: e.caption || '' } : null).filter(Boolean)
+      };
+    }
+    switchTab('form');
+    renderJobBar(); renderForm();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ==================== SAVE UNIT ==================== */
+  function parseTagParts(tag) {
+    const raw = String(tag || '').trim();
+    const m = raw.match(/^(.*?)-(ODU|IDU(?:-\d+)?)$/i);
+    return (m && m[1].trim()) ? { systemId: m[1].trim(), component: m[2].toUpperCase() } : { systemId: raw, component: null };
+  }
+
+  function readDraftFromInputs() {
+    draft.tag = $('fTag').value.trim();
+    draft.type = $('fType').value;
+    draft.component = $('fComponent').value;
+    draft.landmark = $('fLandmark').value.trim();
+    draft.make = $('fMake').value.trim();
+    draft.model = $('fModel').value.trim();
+    draft.serial = $('fSerial').value.trim();
+    draft.voltage = $('fVoltage').value.trim();
+    draft.refrigerantType = $('fRefrig').value.trim();
+    draft.circuits = $('fCircuits').value.trim();
+    draft.totalCharge = $('fTotalCharge').value.trim();
+    draft.filters = $('fFilters').value.trim();
+    draft.belts = $('fBelts').value.trim();
+    draft.ladderHeight = $('fLadderHeight').value.trim();
+    draft.notes = $('fNotes').value.trim();
+  }
+
+  function commitUnit(mode = 'next') {
+    readDraftFromInputs();
+    if (!draft.tag) {
+      alert('Please enter a System / Unit ID (for example: RTU-01).');
+      $('fTag').focus();
+      return;
+    }
+    const cust = getCustomer();
+    const area = getArea(cust, data.selectedAreaId);
+    if (!area) { alert('Please select or add an Area / Roof Level.'); return; }
+
+    const parts = parseTagParts(draft.tag);
+    let comp = draft.component;
+    let baseId = parts.systemId || draft.tag;
+    let tagFinal = draft.tag;
+    if (parts.component && comp === 'SINGLE') comp = parts.component;
+    if (mode === 'pair' && comp === 'SINGLE') {
+      comp = 'ODU';
+      if (!/-(ODU|IDU)/i.test(tagFinal)) tagFinal = `${baseId}-ODU`;
+    }
+
+    // Store photos in photosCache
+    const storeUrl = (url, existingId) => {
+      if (!url) return undefined;
+      if (existingId && photos[existingId] && photos[existingId].dataUrl === url) return existingId;
+      const pid = uid('ph');
+      photos[pid] = { dataUrl: url };
+      return pid;
+    };
+
+    const existing = editingUnitId ? data.units.find(x => x.id === editingUnitId) : null;
+    const savedPhotos = {
+      dataTag: storeUrl(draft.photos.dataTag, existing && existing.photos.dataTag),
+      location: storeUrl(draft.photos.location, existing && existing.photos.location),
+      extra: (draft.photos.extra || []).map((ep, i) => {
+        const oldId = existing && existing.photos.extra && existing.photos.extra[i] && existing.photos.extra[i].id;
+        return { id: storeUrl(ep.dataUrl, oldId), caption: ep.caption || '' };
+      })
+    };
+
+    const record = {
+      id: existing ? existing.id : uid('unit'),
+      customerId: cust.id,
+      areaId: area.id,
+      tag: tagFinal,
+      systemId: baseId,
+      component: comp,
+      type: draft.type,
+      landmark: draft.landmark,
+      make: draft.make,
+      model: draft.model,
+      serial: draft.serial,
+      voltage: draft.voltage,
+      controlType: draft.controlType,
+      refrigerantType: draft.refrigerantType,
+      circuits: draft.circuits,
+      circuitCharges: deepClone((draft.circuitCharges || []).slice(0, parseCktN(draft.circuits))),
+      totalCharge: draft.totalCharge,
+      totalChargeManual: !!draft.totalChargeManual,
+      filters: draft.filters,
+      belts: draft.belts,
+      location: draft.location,
+      access: draft.access,
+      ladderHeight: draft.access === 'Step Ladder' ? draft.ladderHeight : '',
+      notes: draft.notes,
+      techName: data.techName || '',
+      savedDate: todayStr(),
+      photos: savedPhotos,
+      x: null,
+      y: null
+    };
+
+    if (existing) {
+      const idx = data.units.findIndex(x => x.id === existing.id);
+      data.units[idx] = record;
+    } else {
+      data.units.push(record);
+    }
+
+    scheduleSave(true);
+    const wasEdit = !!existing;
+    editingUnitId = null;
+
+    if (mode === 'copy') {
+      draft = makeEmptyDraft();
+      draft.type = record.type; draft.make = record.make; draft.model = record.model;
+      draft.voltage = record.voltage; draft.controlType = record.controlType;
+      draft.refrigerantType = record.refrigerantType; draft.circuits = record.circuits;
+      draft.circuitCharges = deepClone(record.circuitCharges); draft.totalCharge = record.totalCharge;
+      draft.totalChargeManual = record.totalChargeManual; draft.filters = record.filters;
+      draft.belts = record.belts; draft.location = record.location;
+      draft.access = record.access; draft.ladderHeight = record.ladderHeight;
+      toast(`✓ Saved ${record.tag} — ready for similar unit`);
+    } else if (mode === 'pair') {
+      const nextRole = comp === 'ODU' ? 'IDU' : 'ODU';
+      const sameSys = data.units.filter(u => u.customerId === cust.id && (u.systemId || '').toLowerCase() === baseId.toLowerCase());
+      let nextComp = nextRole;
+      if (nextRole === 'IDU') {
+        const idus = sameSys.filter(u => /^IDU/i.test(u.component));
+        if (idus.length >= 1) nextComp = `IDU-${idus.length + 1}`;
+      }
+      draft = makeEmptyDraft();
+      draft.systemId = baseId;
+      draft.component = nextComp;
+      draft.tag = `${baseId}-${nextComp}`;
+      draft.type = record.type === 'RTU' ? 'MS' : record.type;
+      draft.make = record.make;
+      draft.controlType = record.controlType;
+      draft.location = nextRole === 'ODU' ? 'On Roof' : 'On Wall';
+      toast(`✓ Saved ${record.tag} — now entering ${draft.tag}`);
+    } else {
+      draft = makeEmptyDraft();
+      draft.location = record.location || 'On Roof';
+      toast(wasEdit ? `✓ Updated ${record.tag}` : `✓ Saved ${record.tag}`);
+    }
+
+    renderJobBar();
+    renderForm();
+    renderSavedList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ==================== EXPORT ==================== */
+  function buildExportPayload() {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    const usedAreaIds = new Set(list.map(u => u.areaId));
+
+    // For Knapheide v1, omit built-in area-01..04 so Import JSON -> Merge preserves roof overlays & pin coordinates!
+    const exportAreas = cust.areas
+      .filter(a => usedAreaIds.has(a.id) || (cust.editorPreset !== 'knapheide-v1'))
+      .filter(a => !(cust.editorPreset === 'knapheide-v1' && a.builtIn))
+      .map(a => ({
+        id: a.id, num: a.num, name: a.name, zone: a.zone || '', color: a.color || '#7c3aed',
+        x: 0.5, y: 0.5, overlay: null, cropNorm: null, useSiteMap: false, notes: ''
+      }));
+
+    const exportPhotos = {};
+    const exportUnits = list.map(u => {
+      if (u.photos.dataTag && photos[u.photos.dataTag]) exportPhotos[u.photos.dataTag] = photos[u.photos.dataTag];
+      if (u.photos.location && photos[u.photos.location]) exportPhotos[u.photos.location] = photos[u.photos.location];
+      (u.photos.extra || []).forEach(e => { if (photos[e.id]) exportPhotos[e.id] = photos[e.id]; });
+
+      const noteParts = [];
+      if (u.landmark) noteParts.push(`Map location: ${u.landmark}`);
+      if (u.notes) noteParts.push(u.notes);
+      if (u.techName) noteParts.push(`Collected by: ${u.techName} (${u.savedDate || todayStr()})`);
+
+      return {
+        id: u.id, areaId: u.areaId, tag: u.tag, systemId: u.systemId || u.tag,
+        component: u.component || 'SINGLE', type: u.type || 'RTU',
+        make: u.make || '', model: u.model || '', serial: u.serial || '',
+        voltage: u.voltage || '', controlType: u.controlType || '',
+        refrigerantType: u.refrigerantType || '', circuits: u.circuits || '',
+        circuitCharges: deepClone(u.circuitCharges || []),
+        totalCharge: u.totalCharge || '', totalChargeManual: !!u.totalChargeManual,
+        filters: u.filters || '', belts: u.belts || '',
+        location: u.location || '', access: u.access || '', ladderHeight: u.ladderHeight || '',
+        notes: noteParts.join('\n'),
+        landmark: u.landmark || '',
+        photos: deepClone(u.photos),
+        x: null, y: null
+      };
+    });
+
+    return {
+      version: 1,
+      source: 'hvac-field-collector',
+      exportedAt: new Date().toISOString(),
+      customerName: cust.name,
+      customerAddress: cust.address || '',
+      editorPreset: cust.editorPreset || 'generic',
+      techName: data.techName || '',
+      state: { areas: exportAreas, units: exportUnits },
+      photos: exportPhotos
+    };
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function doDownloadJson() {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    if (!list.length) { alert('Add at least 1 unit before exporting.'); return; }
+    const payload = buildExportPayload();
+    const fname = `${slug(cust.name)}-units-${todayStr()}.json`;
+    downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), fname);
+    toast(`Saved ${fname}`);
+  }
+
+  async function doShareJson() {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    if (!list.length) { alert('Add at least 1 unit before sharing.'); return; }
+    const payload = buildExportPayload();
+    const fname = `${slug(cust.name)}-units-${todayStr()}.json`;
+    const file = new File([JSON.stringify(payload)], fname, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: `${cust.name} — HVAC Units (${list.length})`,
+          text: `${list.length} HVAC unit(s) collected for ${cust.name}. Import into the Unit Map Editor (Backup → Import JSON → Merge).`,
+          files: [file]
+        });
+        toast('Shared!');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    doDownloadJson();
+  }
+
+  function doDownloadCsv() {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    if (!list.length) { alert('Add at least 1 unit before exporting.'); return; }
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const hdr = [
+      'Customer', 'Area #', 'Area Name', 'System ID', 'Unit Tag', 'Component', 'Equipment Type',
+      'Map Landmark', 'Make', 'Model #', 'Serial #', 'Voltage', 'Control Type',
+      'Refrigerant Type', '# of Circuits', 'Per-Circuit Charges', 'Total Charge',
+      'Filters', 'Belts', 'Location', 'Access', 'Step Ladder Height', 'Tech', 'Date', 'Notes'
+    ];
+    const lines = [hdr.map(q).join(',')];
+    list.forEach(u => {
+      const a = getArea(cust, u.areaId);
+      lines.push([
+        cust.name, a ? a.num : '', a ? a.name : '', u.systemId, u.tag, u.component, typeObj(u.type).label,
+        u.landmark, u.make, u.model, u.serial, u.voltage, u.controlType,
+        u.refrigerantType, u.circuits, cktSummary(u), u.totalCharge,
+        u.filters, u.belts, u.location, u.access, u.ladderHeight, u.techName, u.savedDate, u.notes
+      ].map(q).join(','));
+    });
+    const fname = `${slug(cust.name)}-units-${todayStr()}.csv`;
+    downloadBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), fname);
+    toast(`Saved ${fname}`);
+  }
+
+  /* ==================== EVENTS ==================== */
+  function switchTab(t) {
+    $('tabForm').classList.toggle('active', t === 'form');
+    $('tabList').classList.toggle('active', t === 'list');
+    $('viewForm').classList.toggle('hidden', t !== 'form');
+    $('viewList').classList.toggle('hidden', t !== 'list');
+    if (t === 'list') renderSavedList();
+  }
+  $('tabForm').onclick = () => switchTab('form');
+  $('tabList').onclick = () => switchTab('list');
+
+  $('selCustomer').onchange = (e) => {
+    data.selectedCustomerId = e.target.value;
+    const cust = getCustomer();
+    data.selectedAreaId = (cust.id === 'cust-knapheide-1848' && cust.areas.some(a => a.id === 'area-03'))
+      ? 'area-03' : (cust.areas[0] ? cust.areas[0].id : '');
+    scheduleSave();
+    renderJobBar(); renderSavedList();
+  };
+  $('selArea').onchange = (e) => { data.selectedAreaId = e.target.value; scheduleSave(); };
+  $('inpTech').oninput = (e) => { data.techName = e.target.value; scheduleSave(); };
+
+  // Quick-tap chips & pills
+  document.querySelectorAll('[data-volt]').forEach(b => b.onclick = () => {
+    draft.voltage = b.dataset.volt; $('fVoltage').value = draft.voltage; renderForm();
+  });
+  document.querySelectorAll('[data-ref]').forEach(b => b.onclick = () => {
+    draft.refrigerantType = b.dataset.ref; $('fRefrig').value = draft.refrigerantType; renderForm();
+  });
+  document.querySelectorAll('[data-ctrl]').forEach(b => b.onclick = () => {
+    draft.controlType = b.dataset.ctrl;
+    document.querySelectorAll('[data-ctrl]').forEach(x => x.classList.toggle('active', x.dataset.ctrl === draft.controlType));
+  });
+  document.querySelectorAll('[data-loc]').forEach(b => b.onclick = () => {
+    draft.location = b.dataset.loc;
+    document.querySelectorAll('[data-loc]').forEach(x => x.classList.toggle('active', x.dataset.loc === draft.location));
+  });
+  document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => {
+    draft.access = b.dataset.acc;
+    document.querySelectorAll('[data-acc]').forEach(x => x.classList.toggle('active', x.dataset.acc === draft.access));
+    $('ladderWrap').classList.toggle('hidden', draft.access !== 'Step Ladder');
+    if (draft.access !== 'Step Ladder') { draft.ladderHeight = ''; $('fLadderHeight').value = ''; }
+  });
+  document.querySelectorAll('[data-lad]').forEach(b => b.onclick = () => {
+    draft.ladderHeight = b.dataset.lad; $('fLadderHeight').value = draft.ladderHeight;
+    document.querySelectorAll('[data-lad]').forEach(x => x.classList.toggle('active', x.dataset.lad === draft.ladderHeight));
+  });
+  $('btnDirectDrive').onclick = () => { draft.belts = 'Direct Drive / None'; $('fBelts').value = draft.belts; };
+
+  $('fVoltage').oninput = () => { draft.voltage = $('fVoltage').value; document.querySelectorAll('[data-volt]').forEach(b => b.classList.toggle('active', b.dataset.volt === draft.voltage)); };
+  $('fRefrig').oninput = () => { draft.refrigerantType = $('fRefrig').value; document.querySelectorAll('[data-ref]').forEach(b => b.classList.toggle('active', b.dataset.ref === draft.refrigerantType)); };
+  $('fCircuits').oninput = () => {
+    draft.circuits = $('fCircuits').value;
+    if (!draft.totalChargeManual) { draft.totalCharge = calcTotal(draft); $('fTotalCharge').value = draft.totalCharge; }
+    renderCircuits(); renderTotalBadge();
+  };
+  $('fTotalCharge').oninput = () => {
+    const v = $('fTotalCharge').value.trim();
+    if (!v) { draft.totalChargeManual = false; draft.totalCharge = calcTotal(draft); $('fTotalCharge').value = draft.totalCharge; }
+    else { draft.totalChargeManual = true; draft.totalCharge = $('fTotalCharge').value; }
+    renderTotalBadge();
+  };
+  $('fComponent').onchange = () => {
+    const val = $('fComponent').value;
+    draft.component = val;
+    const base = ($('fTag').value.trim()).replace(/-(ODU|IDU(?:-\d+)?)$/i, '').trim();
+    if (base && val !== 'SINGLE' && val !== 'OTHER') {
+      draft.tag = `${base}-${val}`;
+      $('fTag').value = draft.tag;
+    }
+  };
+
+  // Photos
+  $('fileSlot').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f || !pendingRole) return;
+    toast('Compressing photo...', 1500);
+    try {
+      draft.photos[pendingRole] = await compressPhoto(f, 1400, 0.80);
+      renderPhotos();
+      toast('✓ Photo added');
+    } catch (err) { alert('Photo error: ' + err.message); }
+  };
+  $('btnAddExtra').onclick = () => $('fileExtra').click();
+  $('fileExtra').onchange = async (e) => {
+    const files = Array.from(e.target.files || []); e.target.value = '';
+    for (const f of files) {
+      try {
+        const url = await compressPhoto(f, 1400, 0.78);
+        draft.photos.extra.push({ dataUrl: url, caption: '' });
+      } catch (err) { console.error(err); }
+    }
+    renderPhotos();
+    toast(`✓ Added ${files.length} photo${files.length === 1 ? '' : 's'}`);
+  };
+
+  // Save actions
+  $('btnSaveNext').onclick = () => commitUnit('next');
+  $('btnSaveCopy').onclick = () => commitUnit('copy');
+  $('btnSavePair').onclick = () => commitUnit('pair');
+  $('btnResetForm').onclick = () => {
+    if (!confirm('Clear the current form?')) return;
+    editingUnitId = null; draft = makeEmptyDraft(); renderForm();
+  };
+  $('btnCancelEdit').onclick = () => {
+    editingUnitId = null; draft = makeEmptyDraft(); renderForm();
+  };
+
+  // Modals: New Customer / Area
+  $('btnNewCustomer').onclick = () => {
+    $('mcName').value = ''; $('mcAddr').value = ''; $('mcAreas').value = '';
+    $('modalCustomer').classList.add('open');
+    setTimeout(() => $('mcName').focus(), 50);
+  };
+  $('btnSaveCustomer').onclick = () => {
+    const name = $('mcName').value.trim();
+    if (!name) { alert('Enter a customer name.'); return; }
+    const cid = 'cust-' + slug(name) + '-' + Math.random().toString(36).slice(2, 5);
+    const rawAreas = $('mcAreas').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const areaNames = rawAreas.length ? rawAreas : ['Main Roof', 'Interior / Other'];
+    const palette = ['#2563eb', '#16a34a', '#d97706', '#dc2626', '#7c3aed', '#0891b2'];
+    const areas = areaNames.map((an, i) => ({
+      id: `${cid}-a-${String(i+1).padStart(2,'0')}`,
+      num: String(i+1).padStart(2,'0'),
+      name: an, zone: '', color: palette[i % palette.length], builtIn: false
+    }));
+    data.customers.push({ id: cid, name, address: $('mcAddr').value.trim(), editorPreset: 'generic', areas });
+    data.selectedCustomerId = cid;
+    data.selectedAreaId = areas[0].id;
+    scheduleSave();
+    closeModal('modalCustomer');
+    renderJobBar(); renderSavedList();
+    toast(`Added ${name}`);
+  };
+
+  $('btnNewArea').onclick = () => {
+    $('maName').value = ''; $('maZone').value = '';
+    $('modalArea').classList.add('open');
+    setTimeout(() => $('maName').focus(), 50);
+  };
+  $('btnSaveArea').onclick = () => {
+    const name = $('maName').value.trim();
+    if (!name) { alert('Enter an area or roof level name.'); return; }
+    const cust = getCustomer();
+    const num = String(cust.areas.length + 1).padStart(2, '0');
+    const aid = `area-${slug(name)}-${Math.random().toString(36).slice(2, 5)}`;
+    cust.areas.push({ id: aid, num, name, zone: $('maZone').value.trim(), color: '#7c3aed', builtIn: false });
+    data.selectedAreaId = aid;
+    scheduleSave();
+    closeModal('modalArea');
+    renderJobBar();
+    toast(`Added area ${name}`);
+  };
+
+  // Export & Clear
+  $('btnSharePkg').onclick = doShareJson;
+  $('btnDownloadJson').onclick = doDownloadJson;
+  $('btnDownloadCsv').onclick = doDownloadCsv;
+  $('btnClearCustUnits').onclick = () => {
+    const cust = getCustomer();
+    const list = unitsForCustomer(cust.id);
+    if (!list.length) return;
+    if (!confirm(`Delete ALL ${list.length} saved units & photos for "${cust.name}"? Make sure you already exported and sent them!`)) return;
+    list.forEach(u => {
+      if (u.photos.dataTag) delete photos[u.photos.dataTag];
+      if (u.photos.location) delete photos[u.photos.location];
+      (u.photos.extra || []).forEach(e => delete photos[e.id]);
+    });
+    data.units = data.units.filter(u => u.customerId !== cust.id);
+    scheduleSave(true);
+    renderJobBar(); renderSavedList();
+    toast('Cleared customer units');
+  };
+
+  loadAll();
+})();
+</script>
+</body>
+</html>
